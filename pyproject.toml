@@ -36,4 +36,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-m 'not live'"
-markers = ["live: hits the real site (opt-in: pytest -m live)"]
+markers = [
+    "live: hits the real site (opt-in: pytest -m live)",
+    "gemini: calls the real Gemini API (needs GEMINI_API_KEY; runs by default)",
+]

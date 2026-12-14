@@ -9,8 +9,21 @@ crawl:
   retry_times: 3                        # retries per failed request
   user_agent: "CatalogueMonitor/0.1 (weekly competitor catalogue check; polite crawler)"
 
+ai:
+  model: gemini-3.8-flash               # primary model (any Gemini model id your key can use)
+  fallback_model: gemini-3.5-flash-lite # used for the rest of a run once the primary is overloaded
+  temperature: 0                        # deterministic labels
+  batch_size: 20                        # books per request
+  requests_per_minute: 10               # pacing to stay inside the free tier
+  max_retries: 5                        # retries on rate limits / server errors / timeouts (exponential backoff)
+  request_timeout_seconds: 120          # free-tier queueing can exceed 80s; give up after this
+  description_chars: 1000               # description text sent per book
+  vague_categories: ["Default", "Add a comment"]
+
 paths:                                  # relative to the repository root
   raw_dir: data/raw
   clean_csv: data/clean/catalogue.csv
   validation_report: data/validation_report.json
   log_dir: logs
+  ai_cache: data/ai/ai_cache.json
+  prompt_log: logs/prompt_log.jsonl

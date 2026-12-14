@@ -14,8 +14,11 @@ def tmp_config(tmp_path: Path) -> Config:
         clean_csv=tmp_path / "clean" / "catalogue.csv",
         validation_report=tmp_path / "validation_report.json",
         log_dir=tmp_path / "logs",
+        ai_cache=tmp_path / "ai" / "ai_cache.json",
+        prompt_log=tmp_path / "logs" / "prompt_log.jsonl",
     )
-    return Config(crawl=load_config().crawl, paths=paths)
+    base = load_config()
+    return Config(crawl=base.crawl, ai=base.ai, paths=paths)
 
 
 # The newest dated crawl is chosen and paired with its expected-count file.
