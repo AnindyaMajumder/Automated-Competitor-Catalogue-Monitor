@@ -123,3 +123,9 @@ def test_bad_url_rejected(url: str) -> None:
 def test_naive_scraped_at_rejected() -> None:
     with pytest.raises(ValidationError):
         Book(**raw_book(scraped_at=datetime(2026, 12, 14)))
+
+
+# The site's "...more" truncation marker is removed from descriptions.
+def test_more_marker_stripped() -> None:
+    book = Book(**raw_book(description="A fine poetry collection. ...more"))
+    assert book.description == "A fine poetry collection."
