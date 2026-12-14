@@ -1,7 +1,17 @@
 from pathlib import Path
 
-from catalogue.clean import validate
-from catalogue.config import Config
+from catalogue.ai import (
+    AI_FIELDS,
+    PROMPT_VERSION,
+    allowed_categories,
+    classify,
+    enrich,
+    load_cache,
+    make_client,
+    save_cache,
+)
+from catalogue.clean import FIELDS, read_csv_rows, validate, write_csv_rows
+from catalogue.config import Config, load_env_file
 from catalogue.extract.crawl import run_crawl
 
 
@@ -28,7 +38,42 @@ def validate_stage(config: Config) -> bool:
     return report["complete"]
 
 
+# Label vague-category books missing from the cache, then add AI columns to the clean CSV.
+def classify_stage(config: Config) -> bool:
+    paths, ai = config.paths, config.ai
+    rows = read_csv_rows(paths.clean_csv)
+    allowed = allowed_categories((row["category"] for row in rows), ai.vague_categories)
+    cache = load_cache(paths.ai_cache)
+    usable_models = {ai.model, ai.fallback_model}
+    current = {
+        upc: label
+        for upc, label in cache.items()
+        if label["model"] in usable_models and label["prompt_version"] == PROMPT_VERSION
+    }
+    vague = [row for row in rows if row["category"] in ai.vague_categories]
+    todo = [row for row in vague if row["upc"] not in current]
+    failed: list[str] = []
+    if todo:
+        load_env_file()
+        try:
+            client = make_client(ai)
+        except RuntimeError as error:
+            print(f"classify: {error}")
+            return False
+        labels, failed = classify(todo, allowed, client, ai, paths.prompt_log)
+        cache.update(labels)
+        save_cache(cache, paths.ai_cache)
+        current.update(labels)
+    enriched = enrich(rows, current, ai.vague_categories)
+    write_csv_rows(enriched, paths.clean_csv, FIELDS + AI_FIELDS)
+    print(
+        f"classify: {len(vague)} vague books, {len(vague) - len(todo)} from cache, "
+        f"{len(todo) - len(failed)} newly labelled, {len(failed)} failed"
+    )
+    return not failed
+
+
 # Run every stage in order, stopping at the first one that fails.
 def run(config: Config, dev: bool = False) -> bool:
     run_crawl(config, dev)
-    return validate_stage(config)
+    return validate_stage(config) and classify_stage(config)

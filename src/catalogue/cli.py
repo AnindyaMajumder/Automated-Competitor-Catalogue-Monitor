@@ -17,6 +17,7 @@ def main() -> None:
         command = commands.add_parser(name, help=help_text)
         command.add_argument("--dev", action="store_true", help="cache responses on disk")
     commands.add_parser("validate", help="clean the newest crawl and prove it is complete")
+    commands.add_parser("classify", help="label vague-category books with Gemini")
     args = parser.parse_args()
     config = load_config()
     if args.command == "crawl":
@@ -24,6 +25,8 @@ def main() -> None:
         ok = True
     elif args.command == "validate":
         ok = pipeline.validate_stage(config)
+    elif args.command == "classify":
+        ok = pipeline.classify_stage(config)
     else:
         ok = pipeline.run(config, args.dev)
     sys.exit(0 if ok else 1)
