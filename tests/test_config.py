@@ -44,3 +44,11 @@ def test_scrapy_settings_follow_config(tmp_path: Path) -> None:
     assert settings.getbool("ROBOTSTXT_OBEY") is True
     assert settings.getbool("HTTPCACHE_ENABLED") is True
     assert len(settings.getdict("FEEDS")) == 2
+
+
+# Scrapy logs go to a file so they do not garble the terminal progress bar.
+def test_scrapy_logs_to_file(tmp_path: Path) -> None:
+    config = load_config()
+    settings = scrapy_settings(config, tmp_path / "b.jsonl", tmp_path / "e.json", dev=False)
+    assert settings.get("LOG_FILE") == str(config.paths.log_dir / "crawl.log")
+    assert settings.getbool("HTTPCACHE_ENABLED") is False
