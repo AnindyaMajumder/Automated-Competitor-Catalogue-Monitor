@@ -57,13 +57,14 @@ class Book(BaseModel):
             raise ValueError(f"unrecognised availability text: {value!r}")
         return int(match.group(1))
 
-    # Store a blank or missing description as None instead of an empty string.
+    # Drop the site's "...more" truncation marker and store blank descriptions as None.
     @field_validator("description", mode="before")
     @classmethod
-    def blank_description_to_none(cls, value: object) -> object:
-        if isinstance(value, str) and not value.strip():
-            return None
-        return value
+    def clean_description(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        text = value.strip().removesuffix("...more").strip()
+        return text or None
 
     # Ensure the URL is an absolute books.toscrape.com product page.
     @field_validator("url")
