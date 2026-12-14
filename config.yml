@@ -39,3 +39,5 @@ paths:                                  # relative to the repository root
   eval_results: data/ai/eval_results.json
   manual_review: data/ai/manual_review.csv
   review_results: data/ai/review_results.json
+  snapshots_dir: data/snapshots
+  changes_dir: data/changes

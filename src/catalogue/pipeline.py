@@ -1,4 +1,6 @@
 import json
+import shutil
+from datetime import UTC, datetime
 from pathlib import Path
 
 from catalogue.ai import (
@@ -24,6 +26,7 @@ from catalogue.ai_eval import (
 from catalogue.clean import FIELDS, read_csv_rows, validate, write_csv_rows
 from catalogue.config import Config, load_env_file
 from catalogue.extract.crawl import run_crawl
+from catalogue.monitor import CHANGE_FIELDS, describe_changes, diff, previous_snapshot
 
 
 # Find the newest raw crawl feed and its matching expected-count file.
@@ -152,7 +155,27 @@ def review_stage(config: Config, score: bool = False) -> bool:
     return True
 
 
+# Save this week's snapshot and flag new, removed and repriced products against last week's.
+def monitor_stage(config: Config, today: str | None = None) -> bool:
+    paths = config.paths
+    today = today or datetime.now(UTC).date().isoformat()
+    paths.snapshots_dir.mkdir(parents=True, exist_ok=True)
+    snapshot = paths.snapshots_dir / f"{today}.csv"
+    shutil.copyfile(paths.clean_csv, snapshot)
+    previous = previous_snapshot(paths.snapshots_dir, today)
+    if previous is None:
+        print(
+            f"monitor: saved {snapshot.name} as the first baseline; changes flagged from next run"
+        )
+        return True
+    changes = diff(read_csv_rows(previous), read_csv_rows(snapshot))
+    report = paths.changes_dir / f"{today}.csv"
+    write_csv_rows(changes, report, CHANGE_FIELDS)
+    print(f"monitor: {describe_changes(changes)} vs {previous.stem} -> {report.name}")
+    return True
+
+
 # Run every stage in order, stopping at the first one that fails.
 def run(config: Config, dev: bool = False) -> bool:
     run_crawl(config, dev)
-    return validate_stage(config) and classify_stage(config)
+    return validate_stage(config) and classify_stage(config) and monitor_stage(config)

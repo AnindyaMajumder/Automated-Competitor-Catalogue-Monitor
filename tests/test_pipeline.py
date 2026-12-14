@@ -21,6 +21,8 @@ def tmp_config(tmp_path: Path) -> Config:
         eval_results=tmp_path / "ai" / "eval_results.json",
         manual_review=tmp_path / "ai" / "manual_review.csv",
         review_results=tmp_path / "ai" / "review_results.json",
+        snapshots_dir=tmp_path / "snapshots",
+        changes_dir=tmp_path / "changes",
     )
     base = load_config()
     return Config(crawl=base.crawl, ai=base.ai, eval=base.eval, paths=paths)

@@ -52,6 +52,8 @@ class PathsConfig(StrictModel):
     eval_results: Path
     manual_review: Path
     review_results: Path
+    snapshots_dir: Path
+    changes_dir: Path
 
     # Resolve every configured path against the repository root.
     @field_validator("*")
