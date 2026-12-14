@@ -223,3 +223,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project: generated pipeline outputs (regenerate with `python -m catalogue run`).
+# data/snapshots/ and data/changes/ stay tracked: they are the weekly history and diff baseline.
+data/raw/
+data/clean/
+data/validation_report.json
+logs/
