@@ -26,7 +26,14 @@ from catalogue.ai_eval import (
 from catalogue.clean import FIELDS, read_csv_rows, validate, write_csv_rows
 from catalogue.config import Config, load_env_file
 from catalogue.extract.crawl import run_crawl
-from catalogue.monitor import CHANGE_FIELDS, describe_changes, diff, previous_snapshot
+from catalogue.monitor import (
+    CHANGE_FIELDS,
+    count_changes,
+    demo_last_week,
+    describe_changes,
+    diff,
+    previous_snapshot,
+)
 
 
 # Find the newest raw crawl feed and its matching expected-count file.
@@ -173,6 +180,24 @@ def monitor_stage(config: Config, today: str | None = None) -> bool:
     write_csv_rows(changes, report, CHANGE_FIELDS)
     print(f"monitor: {describe_changes(changes)} vs {previous.stem} -> {report.name}")
     return True
+
+
+# Demonstrate change detection on an edited copy of this week's data and check the counts.
+def demo_stage(config: Config) -> bool:
+    paths, demo = config.paths, config.monitor.demo
+    current = read_csv_rows(paths.clean_csv)
+    last_week = demo_last_week(current, demo)
+    write_csv_rows(last_week, paths.demo_dir / "last_week.csv", list(current[0]))
+    changes = diff(last_week, current)
+    write_csv_rows(changes, paths.demo_dir / "changes.csv", CHANGE_FIELDS)
+    expected = {"new": demo.new, "removed": demo.removed, "price_changed": demo.price_changes}
+    passed = count_changes(changes) == expected
+    print(
+        f"demo: {describe_changes(changes)} flagged on an edited copy of the data "
+        f"(expected {demo.new}/{demo.removed}/{demo.price_changes}) -> "
+        f"{'PASS' if passed else 'FAIL'}"
+    )
+    return passed
 
 
 # Run every stage in order, stopping at the first one that fails.

@@ -29,6 +29,13 @@ eval:
     Medium: 5
     Low: 1
 
+monitor:
+  demo:                                 # edits applied to a COPY of the data to fake "last week"
+    seed: 7
+    new: 3                              # rows deleted from the copy -> flagged as new this week
+    removed: 2                          # fake rows added to the copy -> flagged as removed
+    price_changes: 5                    # prices altered in the copy -> flagged as price changes
+
 paths:                                  # relative to the repository root
   raw_dir: data/raw
   clean_csv: data/clean/catalogue.csv
@@ -41,3 +48,4 @@ paths:                                  # relative to the repository root
   review_results: data/ai/review_results.json
   snapshots_dir: data/snapshots
   changes_dir: data/changes
+  demo_dir: data/demo

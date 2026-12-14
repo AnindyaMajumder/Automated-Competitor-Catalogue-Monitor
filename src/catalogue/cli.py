@@ -20,6 +20,7 @@ def main() -> None:
     commands.add_parser("classify", help="label vague-category books with Gemini")
     commands.add_parser("eval", help="measure AI accuracy on a blind gold set and gate on it")
     commands.add_parser("monitor", help="snapshot this week and flag changes vs last week")
+    commands.add_parser("demo", help="demonstrate change flags on an edited copy of the data")
     review_cmd = commands.add_parser("review", help="create the manual review sheet")
     review_cmd.add_argument("--score", action="store_true", help="score the filled-in verdicts")
     args = parser.parse_args()
@@ -35,6 +36,8 @@ def main() -> None:
         ok = pipeline.eval_stage(config)
     elif args.command == "monitor":
         ok = pipeline.monitor_stage(config)
+    elif args.command == "demo":
+        ok = pipeline.demo_stage(config)
     elif args.command == "review":
         ok = pipeline.review_stage(config, args.score)
     else:

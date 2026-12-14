@@ -3,8 +3,15 @@ from pathlib import Path
 from test_pipeline import clean_row, tmp_config
 
 from catalogue.clean import FIELDS, read_csv_rows, write_csv_rows
-from catalogue.monitor import count_changes, describe_changes, diff, previous_snapshot
-from catalogue.pipeline import monitor_stage
+from catalogue.config import DemoConfig
+from catalogue.monitor import (
+    count_changes,
+    demo_last_week,
+    describe_changes,
+    diff,
+    previous_snapshot,
+)
+from catalogue.pipeline import demo_stage, monitor_stage
 
 
 # A catalogue row with a given UPC and price.
@@ -88,3 +95,32 @@ def test_monitor_stage_same_day_rerun(tmp_path: Path, capsys) -> None:
     monitor_stage(config, today="2026-12-14")
     monitor_stage(config, today="2026-12-14")
     assert capsys.readouterr().out.count("1 price changes vs 2026-12-07") == 2
+
+
+DEMO = DemoConfig(seed=7, new=3, removed=2, price_changes=5)
+
+
+# The edited copy produces exactly the configured 3 new / 2 removed / 5 price changes.
+def test_demo_copy_yields_exact_counts() -> None:
+    current = [row(f"u{i:02d}", f"{10 + i}.00") for i in range(30)]
+    changes = diff(demo_last_week(current, DEMO), current)
+    assert count_changes(changes) == {"new": 3, "removed": 2, "price_changed": 5}
+    assert all(c["upc"].startswith("demo-") for c in changes if c["change_type"] == "removed")
+
+
+# The demo is reproducible and never modifies the real rows it copies.
+def test_demo_is_seeded_and_leaves_input_untouched() -> None:
+    current = [row(f"u{i:02d}", f"{10 + i}.00") for i in range(30)]
+    original = [dict(r) for r in current]
+    assert demo_last_week(current, DEMO) == demo_last_week(list(reversed(current)), DEMO)
+    assert current == original
+
+
+# The demo stage writes the edited copy and its change report, and passes on exact counts.
+def test_demo_stage(tmp_path: Path, capsys) -> None:
+    config = tmp_config(tmp_path)
+    write_csv_rows([row(f"u{i:02d}", "15.00") for i in range(20)], config.paths.clean_csv, FIELDS)
+    assert demo_stage(config) is True
+    assert "3 new, 2 removed, 5 price changes" in capsys.readouterr().out
+    assert len(read_csv_rows(config.paths.demo_dir / "last_week.csv")) == 20 - 3 + 2
+    assert len(read_csv_rows(config.paths.demo_dir / "changes.csv")) == 10

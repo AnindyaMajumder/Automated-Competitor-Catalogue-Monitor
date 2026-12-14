@@ -42,6 +42,17 @@ class EvalConfig(StrictModel):
     review_sample: dict[Literal["High", "Medium", "Low"], int]
 
 
+class DemoConfig(StrictModel):
+    seed: int
+    new: int = Field(ge=0)
+    removed: int = Field(ge=0)
+    price_changes: int = Field(ge=0)
+
+
+class MonitorConfig(StrictModel):
+    demo: DemoConfig
+
+
 class PathsConfig(StrictModel):
     raw_dir: Path
     clean_csv: Path
@@ -54,6 +65,7 @@ class PathsConfig(StrictModel):
     review_results: Path
     snapshots_dir: Path
     changes_dir: Path
+    demo_dir: Path
 
     # Resolve every configured path against the repository root.
     @field_validator("*")
@@ -66,6 +78,7 @@ class Config(StrictModel):
     crawl: CrawlConfig
     ai: AIConfig
     eval: EvalConfig
+    monitor: MonitorConfig
     paths: PathsConfig
 
 

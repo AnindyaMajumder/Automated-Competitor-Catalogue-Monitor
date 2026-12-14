@@ -23,9 +23,10 @@ def tmp_config(tmp_path: Path) -> Config:
         review_results=tmp_path / "ai" / "review_results.json",
         snapshots_dir=tmp_path / "snapshots",
         changes_dir=tmp_path / "changes",
+        demo_dir=tmp_path / "demo",
     )
     base = load_config()
-    return Config(crawl=base.crawl, ai=base.ai, eval=base.eval, paths=paths)
+    return Config(crawl=base.crawl, ai=base.ai, eval=base.eval, monitor=base.monitor, paths=paths)
 
 
 # The newest dated crawl is chosen and paired with its expected-count file.

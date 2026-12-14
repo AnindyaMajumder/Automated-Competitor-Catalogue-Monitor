@@ -1,6 +1,11 @@
+import random
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
+
+from catalogue.config import DemoConfig
+
+PRICE_FACTORS = [Decimal("0.80"), Decimal("0.90"), Decimal("1.10"), Decimal("1.25")]
 
 CHANGE_TYPES = ["new", "removed", "price_changed"]
 CHANGE_FIELDS = [
@@ -71,3 +76,34 @@ def describe_changes(changes: list[dict]) -> str:
 def previous_snapshot(snapshots_dir: Path, today: str) -> Path | None:
     older = [path for path in sorted(snapshots_dir.glob("????-??-??.csv")) if path.stem < today]
     return older[-1] if older else None
+
+
+# A clearly labelled fake product that existed only in the demo's "last week" copy.
+def fake_product(template: dict, number: int) -> dict:
+    fake = {
+        "upc": f"demo-removed-{number}",
+        "title": f"[DEMO] Discontinued title {number}",
+        "price": "12.99",
+        "category": "Default",
+        "category_final": "Default",
+        "url": f"https://books.toscrape.com/catalogue/demo-removed-{number}_0/index.html",
+    }
+    return {field: fake.get(field, "") for field in template}
+
+
+# Edit a copy of this week's rows into a fake "last week": drop rows, add fakes, change prices.
+def demo_last_week(rows: list[dict], demo: DemoConfig) -> list[dict]:
+    rng = random.Random(demo.seed)
+    ordered = sorted(rows, key=lambda r: r["upc"])
+    picked = rng.sample(ordered, demo.new + demo.price_changes)
+    dropped = {row["upc"] for row in picked[: demo.new]}
+    repriced = {row["upc"] for row in picked[demo.new :]}
+    last_week = []
+    for row in ordered:
+        if row["upc"] in dropped:
+            continue
+        if row["upc"] in repriced:
+            old_price = Decimal(row["price"]) * rng.choice(PRICE_FACTORS)
+            row = {**row, "price": str(old_price.quantize(Decimal("0.01")))}
+        last_week.append(row)
+    return last_week + [fake_product(ordered[0], n) for n in range(1, demo.removed + 1)]
