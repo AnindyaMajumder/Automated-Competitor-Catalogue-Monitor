@@ -1,10 +1,20 @@
+import csv
+import json
 from datetime import UTC, datetime
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from catalogue.clean import Book
+from catalogue.clean import (
+    Book,
+    completeness_checks,
+    dedupe,
+    null_counts,
+    parse_rows,
+    validate,
+)
 
 
 # Build a valid raw book dict as the spider would yield it, with optional overrides.
@@ -129,3 +139,98 @@ def test_naive_scraped_at_rejected() -> None:
 def test_more_marker_stripped() -> None:
     book = Book(**raw_book(description="A fine poetry collection. ...more"))
     assert book.description == "A fine poetry collection."
+
+
+# Build raw rows for distinct books in one category, as the spider would yield them.
+def raw_books(count: int, category: str = "Poetry") -> list[dict]:
+    return [
+        raw_book(
+            upc=f"upc{i:03d}",
+            title=f"Book {i}",
+            category=category,
+            url=f"https://books.toscrape.com/catalogue/book-{i}_{i}/index.html",
+        )
+        for i in range(count)
+    ]
+
+
+# Expected counts in the spider's format: one site total plus per-category counts.
+def expected_counts(**categories: int) -> list[dict]:
+    total = {"scope": "site", "name": "All products", "count": sum(categories.values())}
+    return [total] + [{"scope": "category", "name": n, "count": c} for n, c in categories.items()]
+
+
+# Invalid rows are rejected with their line number, URL and reasons; valid rows pass.
+def test_parse_rows_records_rejections() -> None:
+    rows = raw_books(3)
+    rows[1]["price"] = "£"
+    books, rejected = parse_rows(rows)
+    assert len(books) == 2
+    assert rejected[0]["line"] == 2
+    assert rejected[0]["url"] == rows[1]["url"]
+    assert any(reason.startswith("price") for reason in rejected[0]["errors"])
+
+
+# Identical duplicates collapse silently; duplicates with different data are flagged.
+def test_dedupe_counts_and_flags_conflicts() -> None:
+    books, _ = parse_rows(raw_books(2) + raw_books(1) + [raw_book(upc="upc001", price="£1.00")])
+    unique, dropped, conflicts = dedupe(books)
+    assert [b.upc for b in unique] == ["upc000", "upc001"]
+    assert dropped == 2
+    assert conflicts == ["upc001"]
+
+
+# Missing descriptions are counted per field instead of being hidden.
+def test_null_counts() -> None:
+    rows = raw_books(3)
+    rows[0]["description"] = None
+    books, _ = parse_rows(rows)
+    assert null_counts(books)["description"] == 1
+    assert null_counts(books)["price"] == 0
+
+
+# A crawl matching every stated count passes all completeness checks.
+def test_completeness_passes_when_counts_match() -> None:
+    books, _ = parse_rows(raw_books(2))
+    checks = completeness_checks(books, expected_counts(Poetry=2), rejected=0, conflicts=0)
+    assert all(check["passed"] for check in checks.values())
+
+
+# A missing book fails both the site-total and per-category checks, naming the category.
+def test_completeness_fails_on_missing_book() -> None:
+    books, _ = parse_rows(raw_books(2))
+    checks = completeness_checks(books, expected_counts(Poetry=3), rejected=0, conflicts=0)
+    assert not checks["total_matches_site"]["passed"]
+    assert checks["categories_match_site"]["mismatches"] == {"Poetry": {"stated": 3, "scraped": 2}}
+
+
+# Rejected rows or conflicting duplicates fail completeness even if totals match.
+def test_completeness_fails_on_rejections_and_conflicts() -> None:
+    books, _ = parse_rows(raw_books(1))
+    checks = completeness_checks(books, expected_counts(Poetry=1), rejected=1, conflicts=1)
+    assert not checks["no_rejected_rows"]["passed"]
+    assert not checks["no_conflicting_duplicates"]["passed"]
+
+
+# End to end: raw files in, numeric CSV and a passing report out.
+def test_validate_writes_csv_and_report(tmp_path: Path) -> None:
+    rows = raw_books(3)
+    rows[2]["description"] = "Line\u2028separator and next\x85line inside text."
+    for row in rows:
+        row["scraped_at"] = row["scraped_at"].isoformat()
+    raw = tmp_path / "raw.jsonl"
+    lines = (json.dumps(row, ensure_ascii=False) for row in rows)
+    raw.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    expected = tmp_path / "expected.json"
+    expected.write_text(json.dumps(expected_counts(Poetry=3)))
+    csv_path, report_path = tmp_path / "clean" / "catalogue.csv", tmp_path / "report.json"
+
+    report = validate(raw, expected, csv_path, report_path)
+
+    assert report["complete"] is True
+    assert json.loads(report_path.read_text())["rows_clean"] == 3
+    with csv_path.open() as file:
+        first = next(csv.DictReader(file))
+    assert first["price"] == "51.77"
+    assert first["rating"] == "3"
+    assert first["stock"] == "22"

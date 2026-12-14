@@ -1,7 +1,14 @@
+import csv
+import json
 import re
+from collections import Counter
+from collections.abc import Iterable
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, ValidationError, field_validator
+
+from catalogue.console import progress_bar
 
 RATING_WORDS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
 IN_STOCK = re.compile(r"In stock \((\d+) available\)")
@@ -73,3 +80,99 @@ class Book(BaseModel):
         if not BOOK_URL.fullmatch(value):
             raise ValueError(f"not a product URL: {value!r}")
         return value
+
+
+FIELDS = list(Book.model_fields)
+
+
+# Parse raw rows into Books, recording the line and reasons for every rejected row.
+def parse_rows(rows: Iterable[dict]) -> tuple[list[Book], list[dict]]:
+    books, rejected = [], []
+    for line, row in enumerate(rows, start=1):
+        try:
+            books.append(Book(**row))
+        except ValidationError as error:
+            reasons = [f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors()]
+            rejected.append({"line": line, "url": row.get("url"), "errors": reasons})
+    return books, rejected
+
+
+# Keep the first copy of each UPC; return dropped-copy count and UPCs whose copies disagree.
+def dedupe(books: list[Book]) -> tuple[list[Book], int, list[str]]:
+    first: dict[str, Book] = {}
+    conflicts = set()
+    for book in books:
+        kept = first.setdefault(book.upc, book)
+        if kept is not book and kept.model_dump(exclude={"scraped_at"}) != book.model_dump(
+            exclude={"scraped_at"}
+        ):
+            conflicts.add(book.upc)
+    return list(first.values()), len(books) - len(first), sorted(conflicts)
+
+
+# Count missing values per field so gaps are reported rather than hidden.
+def null_counts(books: list[Book]) -> dict[str, int]:
+    return {field: sum(getattr(b, field) is None for b in books) for field in FIELDS}
+
+
+# Compare the clean dataset with the site's own stated totals to prove nothing is missing.
+def completeness_checks(
+    books: list[Book], expected: list[dict], rejected: int, conflicts: int
+) -> dict[str, dict]:
+    site_total = next(e["count"] for e in expected if e["scope"] == "site")
+    stated = {e["name"]: e["count"] for e in expected if e["scope"] == "category"}
+    scraped = Counter(book.category for book in books)
+    mismatches = {
+        name: {"stated": stated.get(name, 0), "scraped": scraped.get(name, 0)}
+        for name in sorted(stated.keys() | scraped.keys())
+        if stated.get(name, 0) != scraped.get(name, 0)
+    }
+    return {
+        "total_matches_site": {
+            "stated": site_total,
+            "scraped": len(books),
+            "passed": len(books) == site_total,
+        },
+        "categories_match_site": {
+            "categories": len(stated),
+            "mismatches": mismatches,
+            "passed": not mismatches,
+        },
+        "no_rejected_rows": {"rejected": rejected, "passed": rejected == 0},
+        "no_conflicting_duplicates": {"conflicts": conflicts, "passed": conflicts == 0},
+    }
+
+
+# Write books to CSV, sorted for stable diffs, with prices and ratings as plain numbers.
+def write_csv(books: list[Book], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer.writeheader()
+        for book in sorted(books, key=lambda b: (b.category, b.title, b.upc)):
+            writer.writerow(book.model_dump(mode="json"))
+
+
+# Validate a raw crawl into the clean CSV plus a JSON report that proves completeness.
+def validate(raw_file: Path, expected_file: Path, csv_path: Path, report_path: Path) -> dict:
+    with raw_file.open(encoding="utf-8", newline="\n") as file:
+        rows = [json.loads(line) for line in file if line.strip()]
+    expected = json.loads(expected_file.read_text(encoding="utf-8"))
+    books, rejected = parse_rows(progress_bar("validate", len(rows)).iter(rows))
+    books, duplicates, conflicts = dedupe(books)
+    checks = completeness_checks(books, expected, len(rejected), len(conflicts))
+    report = {
+        "raw_file": raw_file.name,
+        "rows_raw": len(rows),
+        "rows_clean": len(books),
+        "duplicates_removed": duplicates,
+        "conflicting_duplicates": conflicts,
+        "rejected": rejected,
+        "nulls": null_counts(books),
+        "checks": checks,
+        "complete": all(check["passed"] for check in checks.values()),
+    }
+    write_csv(books, csv_path)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
