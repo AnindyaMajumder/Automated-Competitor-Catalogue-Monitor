@@ -1,0 +1,1754 @@
+{
+  "00c4543ec6bd25b4": {
+    "ai_category": "Poetry",
+    "ai_confidence": "High",
+    "ai_reason": "The description explicitly states that The Songs of the Gods is a collection of poems.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "012094e90a4b908d": {
+    "ai_category": "Romance",
+    "ai_confidence": "High",
+    "ai_reason": "The Rosie Project follows a socially challenged professor on a quest to find true love.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "01a177623cce9596": {
+    "ai_category": "Christian Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Authored by Karen Kingsbury and focuses on divine intervention.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "0312262ecafa5a40": {
+    "ai_category": "Christian Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Involves characters questioning faith, joining the clergy, and finding godly paths.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "034829ffdd0a0aea": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "Mindy Kaling shares comedic reflections on her personal life experiences and career.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "03cbb67c0f990d87": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "First book of the epic fantasy series A Song of Ice and Fire.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "04d858cdeeee0da4": {
+    "ai_category": "History",
+    "ai_confidence": "High",
+    "ai_reason": "Narrative nonfiction detailing the sinking of the Lusitania during WWI.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "04e43893e32f9d29": {
+    "ai_category": "Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "A haunting and hopeful tale about a boy living underground with his family.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "05f7c6d9a4e582d3": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "Set in 1959 following a young biracial girl dealing with family conflict.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "07806456878931bc": {
+    "ai_category": "Art",
+    "ai_confidence": "High",
+    "ai_reason": "Explores the contemporary art world and art market.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "07bb35158d9dd3d2": {
+    "ai_category": "Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "A story centering on a missing mother and her family.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "08b2f71d93836313": {
+    "ai_category": "History",
+    "ai_confidence": "High",
+    "ai_reason": "Pulitzer Prize-winning historical account of the Wright brothers.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "094b269567e1c300": {
+    "ai_category": "Biography",
+    "ai_confidence": "High",
+    "ai_reason": "Traces the extensive life story of Maude across 110 years of history.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "0967effecd292a86": {
+    "ai_category": "Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "A novel about a midlife woman coping with life and perfume.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "0ab4b35dcffcffd1": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Story of teenage twins dealing with first love and family.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "0c27e6c3744fc14b": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "Medium",
+    "ai_reason": "Set in a fictional world called the Six Civilizations with magical weaponry.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "0e7beedf0ee9380c": {
+    "ai_category": "Spirituality",
+    "ai_confidence": "High",
+    "ai_reason": "A spiritual journey guiding readers through God's purpose for their lives.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "0e94a089328be4bc": {
+    "ai_category": "Sports and Games",
+    "ai_confidence": "High",
+    "ai_reason": "Explores the industry and impact of daily fantasy sports.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "0ec9d2b018fb10d8": {
+    "ai_category": "Philosophy",
+    "ai_confidence": "High",
+    "ai_reason": "Classic text by Plato in the form of a dialogue inquiring into a community and justice.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "147019cae600694e": {
+    "ai_category": "Thriller",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a literary thriller set in a prison.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "14e44163678e24dc": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "A novel of the Titanic and the Californian based on historical events.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "163d89116179c33f": {
+    "ai_category": "Science",
+    "ai_confidence": "High",
+    "ai_reason": "Provides serious scientific answers to absurd hypothetical questions.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "165affa7adb5eded": {
+    "ai_category": "Business",
+    "ai_confidence": "High",
+    "ai_reason": "The author offers a manifesto and business advice for young women.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "17fb5a88180f9904": {
+    "ai_category": "Business",
+    "ai_confidence": "High",
+    "ai_reason": "Focuses on management and leadership insights from decades of industry experience.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "18b4545a5ed15581": {
+    "ai_category": "Politics",
+    "ai_confidence": "High",
+    "ai_reason": "Karl Marx's foundational political theory text on communism.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "1ad06aed9349af46": {
+    "ai_category": "History",
+    "ai_confidence": "High",
+    "ai_reason": "Tells America's history from the point of view of marginalized groups.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "1b0fc9f777cad045": {
+    "ai_category": "Nonfiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "An inspirational collection of personal essays and stories on life and motherhood.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "1e264c677d4ee4ae": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Continuation of The Mortal Instruments series focusing on sixteen-year-old Clary Fray.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "1fbb5f786e53a0ce": {
+    "ai_category": "Christian Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Involves angels walking and small miracles in a faith-based narrative.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "224fa77d4b248046": {
+    "ai_category": "Nonfiction",
+    "ai_confidence": "High",
+    "ai_reason": "A bestselling book exploring social behavior and trends by Malcolm Gladwell.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "228f74b74f3a08ae": {
+    "ai_category": "Sports and Games",
+    "ai_confidence": "High",
+    "ai_reason": "An introductory guide to the sport and martial art of judo.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "23707d3ddf14a999": {
+    "ai_category": "Poetry",
+    "ai_confidence": "High",
+    "ai_reason": "Collection containing all of Emily Dickinson's poems.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "2973d38c2fbd7a5c": {
+    "ai_category": "Contemporary",
+    "ai_confidence": "High",
+    "ai_reason": "Woman loses her memory and wakes up to a changed modern life.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "29af1a2566c4e36e": {
+    "ai_category": "Christian",
+    "ai_confidence": "High",
+    "ai_reason": "Explores a rapture-themed apocalyptic scenario from a Christian perspective.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "29c0025455f8c585": {
+    "ai_category": "Sports and Games",
+    "ai_confidence": "Medium",
+    "ai_reason": "Trivia book designed for single or group game play.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "2bc80eba94950873": {
+    "ai_category": "Religion",
+    "ai_confidence": "High",
+    "ai_reason": "Asserts the irrationality of belief in God and examines religion.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "2e4fc5eacceec12c": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Part of The Raven Cycle, a popular young adult fantasy series.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "2ed3a794a70aa85f": {
+    "ai_category": "Romance",
+    "ai_confidence": "Medium",
+    "ai_reason": "Part of a romance-heavy series focusing on passionate connections.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "2efa5a839e62b1bd": {
+    "ai_category": "Adult Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "A dark and riveting tale about a young boy growing up in the Mississippi Delta.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "2f88b08bf0a0e367": {
+    "ai_category": "Christian",
+    "ai_confidence": "High",
+    "ai_reason": "Short readings to encourage new Christians.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "3063c7e95d0bf76f": {
+    "ai_category": "Business",
+    "ai_confidence": "High",
+    "ai_reason": "Focuses on leadership, decision making, and recognizing obvious dangers.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "31075275518532d7": {
+    "ai_category": "Self Help",
+    "ai_confidence": "High",
+    "ai_reason": "A workbook offering tools and strategies to break free from anxiety and worry.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "3250650a5c4e6f07": {
+    "ai_category": "Mystery",
+    "ai_confidence": "High",
+    "ai_reason": "Stephanie Plum works as a bounty hunter tracking down a bail jumper.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "33396269bcce166f": {
+    "ai_category": "Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a rock 'n' roll coming-of-age novel.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "33a3e0e3ffde0dcd": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Set during wartime involving enemy agents and British efforts.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "3661360c99719414": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Features teenage characters meeting at a Cancer Kid Support Group.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "36c15687f5ab0f7c": {
+    "ai_category": "Romance",
+    "ai_confidence": "Medium",
+    "ai_reason": "The description explores the complexities of being in love and the feeling of romance.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "3c565df219ba3274": {
+    "ai_category": "Psychology",
+    "ai_confidence": "High",
+    "ai_reason": "Explores introversion and personality traits in society.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "3d76bc83c6b644c9": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Traces four women and their path to the Masada massacre in 70 CE.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "3f69e667a67e54d9": {
+    "ai_category": "Christian Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Mentions a youth camp, a pastor, and spiritual themes in the description.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "40cdcbb7692fd408": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a fantasy adventure novel about surviving a shipwreck with a tiger.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4130678275eb7c8c": {
+    "ai_category": "Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Title and description outline a contemporary novel about memory and past school friendships.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4266f48a0aa1c37d": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "The Maze Runner is a popular dystopian young adult novel.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "42b0c50fc44140ec": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Prequel to The Mortal Instruments featuring young Shadowhunters in Victorian London.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "44d97b6707dae3f0": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "Set in a sunken city historical fantasy context with an arranged marriage.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "47d47155e89c8be7": {
+    "ai_category": "Romance",
+    "ai_confidence": "High",
+    "ai_reason": "Features a romance and musical band competition storyline with a secret relationship.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "47f4fd3e8e1dac05": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a remarkable memoir of resilience and redemption by Jeannette Walls.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "487449f4f6322f0f": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "J.D. Salinger's classic coming-of-age novel.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4a0b78598b42897a": {
+    "ai_category": "Nonfiction",
+    "ai_confidence": "High",
+    "ai_reason": "An exploration of religion and following the Bible literally.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4a1debca3135ff37": {
+    "ai_category": "Sequential Art",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a defining work of the comics medium.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4b50fb1359ebf35d": {
+    "ai_category": "Business",
+    "ai_confidence": "High",
+    "ai_reason": "The book discusses personal branding, entrepreneurship, and sales strategies.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4dbd54d9e36c9566": {
+    "ai_category": "Humor",
+    "ai_confidence": "Medium",
+    "ai_reason": "Described as a hilariously intrepid cautionary tale about the American leisure class.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4ec53ff7e2263f32": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Follows the repeatedly looping life of Ursula Todd starting in 1910.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4eed62cf5f8d8edf": {
+    "ai_category": "Suspense",
+    "ai_confidence": "Medium",
+    "ai_reason": "Involves an attack on family members and an investigation into a crime.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "4fd0a2a350f016e6": {
+    "ai_category": "Spirituality",
+    "ai_confidence": "High",
+    "ai_reason": "Guides readers to develop psychic abilities and connect with soul guidance.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "515cb8fcafb1ad98": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "A memoir by Leah Remini about her life and Scientology.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5212c6acea3359e5": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Part of the Hunger Games dystopian series centered on teenage protagonist Katniss.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5439bae708bca198": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "Medium",
+    "ai_reason": "Features a small Southern town setting with magical powers, curses, and young protagonists.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "546da23278482b0a": {
+    "ai_category": "Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Described as the latest novel from the author of The Alchemist.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "56a34d0cec11d6b0": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "Graphic memoir charting the author's relationship with her father.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "59a8ae019b64f2a7": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Paranormal romance featuring wolves and a teenage girl.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5b2cd5b31a510848": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Deals with WWII French police roundup and hidden historical family secrets.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5b987e54ee72525c": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Features fifteen-year-old protagonist Clary Fray in a YA urban fantasy setting.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5ba3d703d1ae0c1d": {
+    "ai_category": "Romance",
+    "ai_confidence": "Medium",
+    "ai_reason": "The Sound Of Love follows a talented pianist moving to Nashville for new beginnings and love.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5d55202da0252627": {
+    "ai_category": "Horror",
+    "ai_confidence": "High",
+    "ai_reason": "An oral history of a zombie war and apocalyptic survival.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5dbd6ec4e154ad2f": {
+    "ai_category": "Novels",
+    "ai_confidence": "High",
+    "ai_reason": "Described directly as an exhilarating novel involving an aging former punk rocker.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5de4baa88061a77a": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Time travel romance set in 18th-century Scotland.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5f22418922fa728b": {
+    "ai_category": "Horror",
+    "ai_confidence": "High",
+    "ai_reason": "Stephen King novel featuring terror, horror, and destruction at a prom.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "5fbd03b1ac0a0e69": {
+    "ai_category": "Self Help",
+    "ai_confidence": "High",
+    "ai_reason": "Stephen R. Covey's book focuses on personal change and effectiveness.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "61cf7eb9d2cd8bb0": {
+    "ai_category": "Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "Described as an adventurous adult coming-of-age tale and story.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "630e766f0a1987dd": {
+    "ai_category": "Thriller",
+    "ai_confidence": "High",
+    "ai_reason": "Bestselling thriller featuring edge-of-your-seat suspense.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "634b7165c96ebb9f": {
+    "ai_category": "Science Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "A novel by William Gibson featuring futuristic corporate and cultural themes.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "64fd010bf8d15096": {
+    "ai_category": "Womens Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "Story about an unconventional wealthy family told by a reclusive narrator.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "668fe56b17cfcd4f": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "Medium",
+    "ai_reason": "Foster child protagonist tackling a major personal challenge.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "66937c669c4da072": {
+    "ai_category": "Mystery",
+    "ai_confidence": "High",
+    "ai_reason": "Thriller and mystery novel involving a decades-old murder and a secret society.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "68407606544d6f22": {
+    "ai_category": "Biography",
+    "ai_confidence": "High",
+    "ai_reason": "An epic biography of John Adams by David McCullough.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6875c5657661b2fb": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Set during the Wars of the Roses, bringing historical Plantagenet figures to life.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6983328f15506cb9": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Story of two star-crossed sixteen-year-olds falling in first love.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6b6cd77fbc91b7a6": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "High school romance involving a fallen angel.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6baac632f7711e26": {
+    "ai_category": "Short Stories",
+    "ai_confidence": "High",
+    "ai_reason": "A collection of eleven distinct fictional stories acting as modern day fables.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6bdd909329435e80": {
+    "ai_category": "Self Help",
+    "ai_confidence": "High",
+    "ai_reason": "The Power of Habit explores how people can transform personal and professional patterns.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6c49258724f11770": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "Harry Potter fantasy series finale.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6d235933670503d9": {
+    "ai_category": "Psychology",
+    "ai_confidence": "High",
+    "ai_reason": "Oliver Sacks explores music's profound effects on the human brain.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6d2f70d9424f41a1": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "The Hunger Games is a dystopian novel targeted primarily at young adults.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "6ffb36aaeff1c81e": {
+    "ai_category": "Business",
+    "ai_confidence": "Medium",
+    "ai_reason": "Explores human motivation, performance, and behavior in work and business.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "708345c9897fd7c5": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Features shadowhunter warriors dealing with supernatural factions and teenage themes.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "70ed59f194b3c556": {
+    "ai_category": "Food and Drink",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a gluten-free cookbook containing recipes.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "71a6471bbdac21d9": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "William Golding's classic debut novel published in 1954.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "720c36b2bee4692e": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Jane Austen's classic comedy of manners.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "7284d85428305f5a": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Seventeen-year-old protagonist making life-altering choices.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "72b5355dda190b6a": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "The Hobbit by J.R.R. Tolkien is a foundational fantasy masterpiece featuring hobbits and wizards.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "73f71f9556442117": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Vampire romance featuring teenage protagonist Bella Swan.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "74baabfc8fd84b38": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "Written by Tina Fey about her own life and career.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "75cc85cdbe9ad46b": {
+    "ai_category": "Nonfiction",
+    "ai_confidence": "High",
+    "ai_reason": "A work of scholarship and reportage on poverty by a sociologist.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "76c84daa539426e2": {
+    "ai_category": "Biography",
+    "ai_confidence": "High",
+    "ai_reason": "True story of the survival and resilience of Louis Zamperini during WWII.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "7a10353c9c54cf7c": {
+    "ai_category": "Suspense",
+    "ai_confidence": "Medium",
+    "ai_reason": "A tale of dark secrets, shocking lies and a dangerous obsession in a gated community.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "7ce5a92baabb6bc0": {
+    "ai_category": "Science Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Dystopian space hierarchy narrative involving rebellion against Gold overlords.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "7ebfa6c1bee69e1e": {
+    "ai_category": "Childrens",
+    "ai_confidence": "High",
+    "ai_reason": "Written as a young person's adventure book introducing spiritual role models.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "80cfab6bcff3a244": {
+    "ai_category": "Mystery",
+    "ai_confidence": "Medium",
+    "ai_reason": "Involves art forgery and solving a famous museum art heist.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "81ef44fcc5f454df": {
+    "ai_category": "Romance",
+    "ai_confidence": "High",
+    "ai_reason": "Part of the Crossfire romance series focusing on intense love and marriage.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8378c899988905ee": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "Memoir of Piper Kerman's time in a federal correctional facility.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "849db7ab7f4a640c": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Milton's epic poem Paradise Lost is a foundational classic.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "86d8bd7afa5b51b3": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "One of the two great epics of Homer, a classic war story.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8776181be110838a": {
+    "ai_category": "Self Help",
+    "ai_confidence": "High",
+    "ai_reason": "Guide on how to be creative and tap into your artistic side.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "89a89e76f3516357": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "Part of the epic fantasy series A Song of Ice and Fire.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8a380641491d43ed": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a memoir recounting the author's personal life experiences.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8a6ec2761f91dad2": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Part of The Mortal Instruments series about teenage Shadowhunters.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8c9e6bf2467d740d": {
+    "ai_category": "Self Help",
+    "ai_confidence": "High",
+    "ai_reason": "The book focuses on time management tactics and productivity strategies for individuals.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8d390a1fc3133d06": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Charlotte Bronte's novel is a well-known historical literary classic.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8d8e9f9b8730eb25": {
+    "ai_category": "Travel",
+    "ai_confidence": "High",
+    "ai_reason": "Essays on travel by the author.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8e2dfd6bcf48e1e6": {
+    "ai_category": "Science",
+    "ai_confidence": "High",
+    "ai_reason": "Explores the science of space travel and life in the void.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "8f5d16a5a9bd58b2": {
+    "ai_category": "Thriller",
+    "ai_confidence": "High",
+    "ai_reason": "Stieg Larsson's internationally best-selling thriller novel involving murder and conspiracy.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "904208d6aa64b655": {
+    "ai_category": "Childrens",
+    "ai_confidence": "High",
+    "ai_reason": "Classic story of Aladdin adapted in a sparkling new edition for readers.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "95019eac1c0a052f": {
+    "ai_category": "Biography",
+    "ai_confidence": "High",
+    "ai_reason": "Landmark biography of Steve Jobs by Walter Isaacson.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "961f18db4f138211": {
+    "ai_category": "Self Help",
+    "ai_confidence": "High",
+    "ai_reason": "The Secret teaches how to use hidden wisdom to transform life, money, and happiness.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "970bd3316219e7dc": {
+    "ai_category": "Christian",
+    "ai_confidence": "High",
+    "ai_reason": "Examines evidence for Christ from science, philosophy, and history.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "9afd00e81d6208e6": {
+    "ai_category": "Science Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "The Martian tells the story of an astronaut stranded on Mars.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "9c96cd1329fbd82d": {
+    "ai_category": "Crime",
+    "ai_confidence": "High",
+    "ai_reason": "Involves prison, crime, scam, and a sex-trafficking operation.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "9ed7090d8fa690b0": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Focuses on a 17-year-old girl with a lethal touch in a dystopian setting.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "9ff997ab15713e53": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Jack Kerouac's classic novel defines the Beat generation's travels.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a2bd4ca82d908442": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Junior class high school protagonist dealing with OCD.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a2dc754afb69bb32": {
+    "ai_category": "Contemporary",
+    "ai_confidence": "High",
+    "ai_reason": "Lighthearted contemporary novel about a shopping-addicted young woman in London.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a492f49a3e2b6a71": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Mary Shelley's classic Gothic novel about Frankenstein.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a75e274c8814b539": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Set during World War II in Germany involving a foster girl named Liesel.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a7ec599c1a547746": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Bram Stoker's Dracula is a foundational classic horror novel.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a7eef9d6795422c1": {
+    "ai_category": "Romance",
+    "ai_confidence": "High",
+    "ai_reason": "Romance involving a hockey player and an insecure woman.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a8b0ea6490bc818f": {
+    "ai_category": "Science Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "A journey through space after Earth is demolished for a galactic freeway.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a8dbf1c6b41b885a": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Recognized as one of the great classics of twentieth-century literature.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "a8f4577a48023344": {
+    "ai_category": "Art",
+    "ai_confidence": "High",
+    "ai_reason": "A fashion coloring book featuring archival magazine covers.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ab60e6f5a63e1cfb": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Set in East Pakistan in 1968 during a historical movement for freedom.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ac337893a9fe0085": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "First book in the Harry Potter wizardry series.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ac5e0d3938caf686": {
+    "ai_category": "Philosophy",
+    "ai_confidence": "High",
+    "ai_reason": "The book presents a philosophical essay on the search for meaning and the role of story.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ad04ad9fc179fc5d": {
+    "ai_category": "Romance",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a dark romance thriller series featuring adult content.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ad41c24ccac0c7ce": {
+    "ai_category": "Mystery",
+    "ai_confidence": "High",
+    "ai_reason": "Features a Harvard symbologist solving a murder and a secret brotherhood symbol.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ad5e078beceaeb4a": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Part of The Raven Cycle, a well-known young adult fantasy series.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "af96613fdd793a3c": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Follows a sixteen-year-old exploring a mysterious orphanage on an island.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b04a6a0db525857d": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "The title clearly indicates it is an autobiography of Malcolm X.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b28c7d07afa7063b": {
+    "ai_category": "Thriller",
+    "ai_confidence": "High",
+    "ai_reason": "Part of the Detective D.D. Warren detective series involving a kidnapping.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b3f2bc2cefb35f05": {
+    "ai_category": "Religion",
+    "ai_confidence": "High",
+    "ai_reason": "Analyzes the clash between reason and religion in the modern world.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b46d022080543144": {
+    "ai_category": "Art",
+    "ai_confidence": "High",
+    "ai_reason": "A coloring book celebrating New York City landmarks and wildlife.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b4f5672f68ec3a83": {
+    "ai_category": "Thriller",
+    "ai_confidence": "Medium",
+    "ai_reason": "Features a unique street lawyer defending clients in dangerous situations.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b53078de0147f6bf": {
+    "ai_category": "Paranormal",
+    "ai_confidence": "High",
+    "ai_reason": "Features vampires and forbidden romance in a fantasy-like setting.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b716233fcb6877e6": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Title and plot about Cassie running from alien beings fit young adult dystopian sci-fi.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b757c0c361e689ce": {
+    "ai_category": "Mystery",
+    "ai_confidence": "Medium",
+    "ai_reason": "Features a private investigator searching for a killer.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "b978c9852cde91bd": {
+    "ai_category": "Sports and Games",
+    "ai_confidence": "High",
+    "ai_reason": "Illustrated guide to golf terms and lingo.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ba047a636b7d3793": {
+    "ai_category": "Biography",
+    "ai_confidence": "High",
+    "ai_reason": "Focuses on the life and political leadership of Abraham Lincoln.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "bb967277222e689c": {
+    "ai_category": "Adult Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a provocative new novel by Paulo Coelho exploring adultery and routine.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "bbfc4a3b7b6c94a0": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Part of the Twilight series, standard young adult paranormal romance.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "bc2a85fd35fdc7bd": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Deals with high school themes and targets teen readers.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "bd26e8a79a856c31": {
+    "ai_category": "Art",
+    "ai_confidence": "High",
+    "ai_reason": "Details industrial design history and media technologies by John Vassos.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "bfa9cb304075d3e8": {
+    "ai_category": "Crime",
+    "ai_confidence": "High",
+    "ai_reason": "Involves sex trafficking, murder investigations, and a hacker.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "bfbb54bc8cdeed2b": {
+    "ai_category": "Horror",
+    "ai_confidence": "High",
+    "ai_reason": "Authored by Stephen King and described as his homage to zombie films.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c00bc29a678a6efb": {
+    "ai_category": "Womens Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Centers on a young woman navigating life, body image, and romance.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c1379d3744f1dd2c": {
+    "ai_category": "Nonfiction",
+    "ai_confidence": "High",
+    "ai_reason": "A true story and memoir about battling cancer.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c181ca8eabe7d18c": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "Features dragons, magical armor, and a magical fantasy world.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c1afd71fc86bf682": {
+    "ai_category": "Paranormal",
+    "ai_confidence": "High",
+    "ai_reason": "Explicitly labeled as a paranormal romance werelion thrill ride.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c57d3c96af23c297": {
+    "ai_category": "Womens Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Part of the Shopaholic series focusing on pregnancy and marriage.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c7d160c2c0de586f": {
+    "ai_category": "Sports and Games",
+    "ai_confidence": "High",
+    "ai_reason": "Focuses on football quarterbacks from Western Pennsylvania.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c8614adb1a90b027": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "The Name of the Wind is a prominent high fantasy novel featuring a magical school and wizards.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "c88422d8959260ab": {
+    "ai_category": "Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Follows a young boy who survives an accident and enters the art underworld.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "caf4fe9311f1dc59": {
+    "ai_category": "Humor",
+    "ai_confidence": "Medium",
+    "ai_reason": "Described as a hilarious exploration of modern romance by a comedic voice.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "cb17945cb90b7837": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "Classic high fantasy involving Frodo Baggins and the Ring of Power in Middle-earth.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "cd3dcd83bb002e78": {
+    "ai_category": "Sports and Games",
+    "ai_confidence": "High",
+    "ai_reason": "Follows Michael Oher's journey into professional football.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d163dd6c352fbcd2": {
+    "ai_category": "Childrens",
+    "ai_confidence": "High",
+    "ai_reason": "First time reader children's book about going to school.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d1848064c54e01c7": {
+    "ai_category": "Sequential Art",
+    "ai_confidence": "High",
+    "ai_reason": "Described explicitly as a graphic novel.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d219d4e325e6f204": {
+    "ai_category": "Autobiography",
+    "ai_confidence": "High",
+    "ai_reason": "Maya Angelou's well-known autobiography.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d234ddecef49ef4e": {
+    "ai_category": "Psychology",
+    "ai_confidence": "Medium",
+    "ai_reason": "Malcolm Gladwell book exploring psychology, culture, and underdog success.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d24b829be2ca81c4": {
+    "ai_category": "Romance",
+    "ai_confidence": "Medium",
+    "ai_reason": "Brings together single parents through fate and their daughters.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d30b9215c72cca87": {
+    "ai_category": "Travel",
+    "ai_confidence": "High",
+    "ai_reason": "Memoir about hiking the Pacific Crest Trail.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d326e189b1210916": {
+    "ai_category": "Food and Drink",
+    "ai_confidence": "High",
+    "ai_reason": "Described as the most authoritative cookbook in America.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d33824cb93ecab6f": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "High",
+    "ai_reason": "Features dust, alternate universes, and a young ward in an epic fantasy series.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d48c1369927ebef1": {
+    "ai_category": "Spirituality",
+    "ai_confidence": "High",
+    "ai_reason": "A young boy's account of his trip to heaven.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d4de23aa98acc65b": {
+    "ai_category": "Horror",
+    "ai_confidence": "High",
+    "ai_reason": "The Shining by Stephen King is a classic horror novel set in an isolated, haunted hotel.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d512871626a5e588": {
+    "ai_category": "Thriller",
+    "ai_confidence": "High",
+    "ai_reason": "Involves a glamorous woman hiding a dark, dangerous secret from her past.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d5ad4c92d8bf26c9": {
+    "ai_category": "Sequential Art",
+    "ai_confidence": "High",
+    "ai_reason": "Graphic novel about a middle school theater set designer, published by Graphix.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d5c588b6f9c015e4": {
+    "ai_category": "Mystery",
+    "ai_confidence": "Medium",
+    "ai_reason": "Story centers around the sudden disappearance of a wife.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d5e1a9bfe22bbf9f": {
+    "ai_category": "Business",
+    "ai_confidence": "High",
+    "ai_reason": "Sheryl Sandberg discusses women, leadership, and ambition in the workplace.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d6670dfe3e7b42bd": {
+    "ai_category": "Sports and Games",
+    "ai_confidence": "Medium",
+    "ai_reason": "Involves characters who are professional and veteran bodyboarders.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d7d6d50c1e3d0b81": {
+    "ai_category": "Childrens",
+    "ai_confidence": "High",
+    "ai_reason": "An educational workbook designed to prepare children for classroom success.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d9290e99f189ce84": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Explicitly stated as a YA sci-fi adventure trilogy.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "d9c643fa1fc57bdb": {
+    "ai_category": "Art",
+    "ai_confidence": "High",
+    "ai_reason": "Reference guide for figure drawing and the human form.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "dbe33cf29ef1623d": {
+    "ai_category": "Science",
+    "ai_confidence": "High",
+    "ai_reason": "Explores cosmic evolution, science, and civilization by Carl Sagan.",
+    "classified_at": "2026-12-14T15:48:44.399066+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e049d44c4f1cf1b2": {
+    "ai_category": "Science Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Features military genius fighting against an alien enemy in space.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e0bdd79c7304ee8d": {
+    "ai_category": "Contemporary",
+    "ai_confidence": "Medium",
+    "ai_reason": "Character journey about a retired man finding peace and self-discovery.",
+    "classified_at": "2026-12-14T15:50:58.744380+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e10e1e165dc8be4a": {
+    "ai_category": "History",
+    "ai_confidence": "High",
+    "ai_reason": "Tells the true historical story of the American rowing team at the 1936 Berlin Olympics.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e2d47e82c50d41d9": {
+    "ai_category": "Music",
+    "ai_confidence": "High",
+    "ai_reason": "A voyage into the labyrinth of twentieth-century classical and modern music.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e2dac1f4739e0bd5": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Award-winning dystopian tale focusing on a young boy named Jonas.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e656e280bc8edd56": {
+    "ai_category": "Horror",
+    "ai_confidence": "High",
+    "ai_reason": "A tragic tale of love and zombies.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e6af5bf1163c1151": {
+    "ai_category": "Fiction",
+    "ai_confidence": "Medium",
+    "ai_reason": "Features magic realism and literary themes exploring destiny.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e72a5dfc7e9267b2": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Described as a novel based on the life of feminist Victoria Woodhull in 1872.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e7469e22b5bfb3e7": {
+    "ai_category": "Business",
+    "ai_confidence": "Medium",
+    "ai_reason": "Ancient strategy classic often studied by executives for competition and conflict.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e88fb1c9397cfb27": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "Set in ancient Greece during the age of heroes, focusing on Achilles and Patroclus.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e956d67c9bcc5809": {
+    "ai_category": "Thriller",
+    "ai_confidence": "High",
+    "ai_reason": "Explicitly described as a psychological thriller.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "e98a4efa85070c2f": {
+    "ai_category": "Psychology",
+    "ai_confidence": "High",
+    "ai_reason": "The Psychopath Test explores the madness industry and psychological traits.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "eac1a180047ad54e": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "The Kite Runner is a historical fiction novel set against the backdrop of Afghanistan.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ebf81a62e4798fd1": {
+    "ai_category": "Academic",
+    "ai_confidence": "Medium",
+    "ai_reason": "DIY electronic projects and programming guide using Raspberry Pi.",
+    "classified_at": "2026-12-14T15:50:15.939470+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ee6c67859d70186b": {
+    "ai_category": "Self Help",
+    "ai_confidence": "High",
+    "ai_reason": "Provides guidance on revising novels and building a professional writing career.",
+    "classified_at": "2026-12-14T15:50:04.557851+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "efc3768127714ec3": {
+    "ai_category": "Science",
+    "ai_confidence": "Low",
+    "ai_reason": "Title mentions writing the bridge between science and beliefs.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "f0512adadffd2480": {
+    "ai_category": "Classics",
+    "ai_confidence": "High",
+    "ai_reason": "Homer's ancient Greek epic translated in Penguin Classics.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "f201f263d8c23f97": {
+    "ai_category": "History",
+    "ai_confidence": "High",
+    "ai_reason": "Chronological retelling of Greek myths from a historic perspective.",
+    "classified_at": "2026-12-14T15:49:54.947607+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "f38f37ed934d84b2": {
+    "ai_category": "Christian",
+    "ai_confidence": "High",
+    "ai_reason": "Explicitly focuses on Christian belief and doctrine by C.S. Lewis.",
+    "classified_at": "2026-12-14T15:48:55.451479+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "f51062bf579507d9": {
+    "ai_category": "Science",
+    "ai_confidence": "High",
+    "ai_reason": "Carl Sagan's work examines science, pseudoscience, and critical thinking.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "f6d967cdadc6fbd9": {
+    "ai_category": "Mystery",
+    "ai_confidence": "High",
+    "ai_reason": "Detective homicide investigation starting with a body found on a massage table.",
+    "classified_at": "2026-12-14T15:49:44.297049+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "f72f61ad6a5f12ed": {
+    "ai_category": "Nonfiction",
+    "ai_confidence": "High",
+    "ai_reason": "Tells the real-world scientific and historical story of Henrietta Lacks and HeLa cells.",
+    "classified_at": "2026-12-14T15:49:19.411633+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "f935412970c9f58f": {
+    "ai_category": "Suspense",
+    "ai_confidence": "High",
+    "ai_reason": "Plot involves abduction, following strangers, and a kidnapping investigation.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "fa26798728f5208f": {
+    "ai_category": "Historical Fiction",
+    "ai_confidence": "High",
+    "ai_reason": "The Paris Wife is a historical fiction novel about Ernest Hemingway and his wife in 1920s Paris.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "fd364afd082f5446": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "The Perks of Being a Wallflower centers on a freshman navigating high school and adolescence.",
+    "classified_at": "2026-12-14T15:50:41.846641+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "fec06f52054ea900": {
+    "ai_category": "Young Adult",
+    "ai_confidence": "High",
+    "ai_reason": "Features characters at an elite private school searching for a dead king.",
+    "classified_at": "2026-12-14T15:50:32.121751+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  },
+  "ffd54178acc9a6a5": {
+    "ai_category": "Fantasy",
+    "ai_confidence": "Medium",
+    "ai_reason": "Features a journey from a city of darkness to a mysterious wonderful realm.",
+    "classified_at": "2026-12-14T15:49:29.550980+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "3da10e5f"
+  }
+}
