@@ -1,0 +1,16 @@
+# Tunable settings for the catalogue monitor.
+# Secrets (e.g. GEMINI_API_KEY) are read from environment variables, never stored here.
+
+crawl:
+  concurrent_requests: 8                # max parallel requests to the site
+  download_delay: 0                     # fixed gap between requests in seconds (0 = AutoThrottle decides)
+  autothrottle_start_delay: 0.25        # initial gap before AutoThrottle has measured latency
+  autothrottle_target_concurrency: 4    # average parallel requests AutoThrottle aims for
+  retry_times: 3                        # retries per failed request
+  user_agent: "CatalogueMonitor/0.1 (weekly competitor catalogue check; polite crawler)"
+
+paths:                                  # relative to the repository root
+  raw_dir: data/raw
+  clean_csv: data/clean/catalogue.csv
+  validation_report: data/validation_report.json
+  log_dir: logs
