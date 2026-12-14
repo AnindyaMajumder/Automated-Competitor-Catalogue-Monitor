@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from catalogue.ai import (
@@ -9,6 +10,16 @@ from catalogue.ai import (
     load_cache,
     make_client,
     save_cache,
+)
+from catalogue.ai_eval import (
+    REVIEW_FIELDS,
+    eval_is_current,
+    gold_sample,
+    review_rows,
+    review_sample,
+    run_eval,
+    save_json,
+    score_review,
 )
 from catalogue.clean import FIELDS, read_csv_rows, validate, write_csv_rows
 from catalogue.config import Config, load_env_file
@@ -71,6 +82,74 @@ def classify_stage(config: Config) -> bool:
         f"{len(todo) - len(failed)} newly labelled, {len(failed)} failed"
     )
     return not failed
+
+
+# Format an accuracy dict as "7/10 = 70.0%" (or "n/a" for an empty group).
+def describe(result: dict) -> str:
+    if result["accuracy"] is None:
+        return "n/a"
+    return f"{result['correct']}/{result['n']} = {result['accuracy']:.1%}"
+
+
+# Measure accuracy on a blind gold set (reusing saved results if nothing changed) and gate on it.
+def eval_stage(config: Config) -> bool:
+    paths, ai = config.paths, config.ai
+    rows = read_csv_rows(paths.clean_csv)
+    allowed = allowed_categories((row["category"] for row in rows), ai.vague_categories)
+    gold = gold_sample(rows, ai.vague_categories, config.eval.gold_size, config.eval.seed)
+    saved = json.loads(paths.eval_results.read_text()) if paths.eval_results.exists() else {}
+    if eval_is_current(saved, gold, ai):
+        results, source = saved, "cached"
+    else:
+        load_env_file()
+        try:
+            client = make_client(ai)
+        except RuntimeError as error:
+            print(f"eval: {error}")
+            return False
+        results, source = run_eval(gold, allowed, client, ai, paths.prompt_log), "new run"
+        save_json(results, paths.eval_results)
+    overall = results["overall"]
+    passed = overall["accuracy"] is not None and overall["accuracy"] >= config.eval.min_accuracy
+    bands = ", ".join(f"{band} {describe(r)}" for band, r in results["by_confidence"].items())
+    print(
+        f"eval ({source}): {describe(overall)} on {len(gold)} gold books | {bands} | "
+        f"{len(results['failed'])} unlabelled | gate >= {config.eval.min_accuracy:.0%} -> "
+        f"{'PASS' if passed else 'FAIL'}"
+    )
+    return passed
+
+
+# Create the manual review sheet, or score it once the verdict column is filled in.
+def review_stage(config: Config, score: bool = False) -> bool:
+    paths = config.paths
+    if score:
+        results = score_review(read_csv_rows(paths.manual_review))
+        save_json(results, paths.review_results)
+        bands = ", ".join(f"{band} {describe(r)}" for band, r in results["by_confidence"].items())
+        print(
+            f"review: {describe(results['overall'])} | {bands} | {len(results['pending'])} pending"
+        )
+        return not results["pending"]
+    if paths.manual_review.exists():
+        print(
+            f"review: {paths.manual_review.name} already exists; fill in `verdict` (Y/N), "
+            "then run `catalogue review --score`"
+        )
+        return True
+    sample = review_sample(
+        read_csv_rows(paths.clean_csv), config.eval.review_sample, config.eval.seed
+    )
+    write_csv_rows(review_rows(sample), paths.manual_review, REVIEW_FIELDS)
+    counts = ", ".join(
+        f"{band} {sum(r['ai_confidence'] == band for r in sample)}/{wanted}"
+        for band, wanted in config.eval.review_sample.items()
+    )
+    print(
+        f"review: wrote {len(sample)} books ({counts}) to {paths.manual_review.name}; "
+        "fill in `verdict` (Y/N), then run `catalogue review --score`"
+    )
+    return True
 
 
 # Run every stage in order, stopping at the first one that fails.

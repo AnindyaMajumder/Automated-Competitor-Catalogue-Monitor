@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -34,6 +35,13 @@ class AIConfig(StrictModel):
     vague_categories: list[str] = Field(min_length=1)
 
 
+class EvalConfig(StrictModel):
+    gold_size: int = Field(ge=1)
+    seed: int
+    min_accuracy: float = Field(ge=0, le=1)
+    review_sample: dict[Literal["High", "Medium", "Low"], int]
+
+
 class PathsConfig(StrictModel):
     raw_dir: Path
     clean_csv: Path
@@ -41,6 +49,9 @@ class PathsConfig(StrictModel):
     log_dir: Path
     ai_cache: Path
     prompt_log: Path
+    eval_results: Path
+    manual_review: Path
+    review_results: Path
 
     # Resolve every configured path against the repository root.
     @field_validator("*")
@@ -52,6 +63,7 @@ class PathsConfig(StrictModel):
 class Config(StrictModel):
     crawl: CrawlConfig
     ai: AIConfig
+    eval: EvalConfig
     paths: PathsConfig
 
 

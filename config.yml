@@ -20,6 +20,15 @@ ai:
   description_chars: 1000               # description text sent per book
   vague_categories: ["Default", "Add a comment"]
 
+eval:
+  gold_size: 100                        # books with known categories, classified blind to measure accuracy
+  seed: 42                              # fixed seed so the gold set and review sample are reproducible
+  min_accuracy: 0.0                     # quality gate for `catalogue eval` (set from the first baseline)
+  review_sample:                        # manual-review books per confidence band (all taken if a band is short)
+    High: 5
+    Medium: 5
+    Low: 1
+
 paths:                                  # relative to the repository root
   raw_dir: data/raw
   clean_csv: data/clean/catalogue.csv
@@ -27,3 +36,6 @@ paths:                                  # relative to the repository root
   log_dir: logs
   ai_cache: data/ai/ai_cache.json
   prompt_log: logs/prompt_log.jsonl
+  eval_results: data/ai/eval_results.json
+  manual_review: data/ai/manual_review.csv
+  review_results: data/ai/review_results.json
