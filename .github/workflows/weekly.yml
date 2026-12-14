@@ -1,0 +1,63 @@
+# Weekly competitor catalogue run: crawl, validate, AI-label new vague books, flag changes, commit history.
+name: Weekly catalogue monitor
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch: # "Run workflow" button for on-demand runs
+
+permissions:
+  contents: write # needed to commit the weekly snapshot
+
+concurrency:
+  group: weekly-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+
+      - name: Check the site's markup still parses
+        run: uv run pytest -m live
+
+      - name: Crawl, validate, classify and flag changes
+        run: |
+          uv run python -m catalogue run | tee run.log
+          { echo '### Weekly catalogue run'; echo '```'; cat run.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep raw outputs for audit (90 days)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: weekly-run-${{ github.run_id }}
+          path: |
+            data/raw/
+            data/clean/
+            data/validation_report.json
+            logs/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Commit this week's snapshot, changes and AI labels
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in data/snapshots data/changes data/ai; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+            exit 0
+          fi
+          git commit -m "data: weekly catalogue snapshot $(date -u +%F)"
+          git push
