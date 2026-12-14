@@ -143,14 +143,25 @@ def completeness_checks(
     }
 
 
-# Write books to CSV, sorted for stable diffs, with prices and ratings as plain numbers.
-def write_csv(books: list[Book], path: Path) -> None:
+# Read a CSV file into a list of row dicts.
+def read_csv_rows(path: Path) -> list[dict]:
+    with path.open(newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+# Write row dicts to CSV with the given column order.
+def write_csv_rows(rows: Iterable[dict], path: Path, fields: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
-        for book in sorted(books, key=lambda b: (b.category, b.title, b.upc)):
-            writer.writerow(book.model_dump(mode="json"))
+        writer.writerows(rows)
+
+
+# Write books to CSV, sorted for stable diffs, with prices and ratings as plain numbers.
+def write_csv(books: list[Book], path: Path) -> None:
+    ordered = sorted(books, key=lambda b: (b.category, b.title, b.upc))
+    write_csv_rows((book.model_dump(mode="json") for book in ordered), path, FIELDS)
 
 
 # Validate a raw crawl into the clean CSV plus a JSON report that proves completeness.
