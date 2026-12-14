@@ -12,7 +12,18 @@ from catalogue.console import progress_bar
 
 RATING_WORDS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
 IN_STOCK = re.compile(r"In stock \((\d+) available\)")
+INVISIBLE_CHARS = str.maketrans("", "", "\xad\ufeff\u200b")  # soft hyphen, BOM, zero-width space
 BOOK_URL = re.compile(r"https://books\.toscrape\.com/catalogue/[^/]+/index\.html")
+
+
+# The site prints a truncated preview (200+ chars) before the full text; keep only the full text.
+def drop_repeated_preview(text: str) -> str:
+    start = text.find(text[:50], 200)
+    no_space = re.compile(r"\s+")
+    preview, full = no_space.sub("", text[:start]), no_space.sub("", text[start:])
+    if start > 0 and full.startswith(preview[:150]):
+        return text[start:]
+    return text
 
 
 class Book(BaseModel):
@@ -64,14 +75,15 @@ class Book(BaseModel):
             raise ValueError(f"unrecognised availability text: {value!r}")
         return int(match.group(1))
 
-    # Drop the site's "...more" truncation marker and store blank descriptions as None.
+    # Normalise whitespace, drop the "...more" marker and the preview copy; blanks become None.
     @field_validator("description", mode="before")
     @classmethod
     def clean_description(cls, value: object) -> object:
         if not isinstance(value, str):
             return value
-        text = value.strip().removesuffix("...more").strip()
-        return text or None
+        visible = value.translate(INVISIBLE_CHARS)
+        text = " ".join(visible.split()).removesuffix("...more").strip()
+        return drop_repeated_preview(text) or None
 
     # Ensure the URL is an absolute books.toscrape.com product page.
     @field_validator("url")

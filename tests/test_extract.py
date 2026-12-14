@@ -79,6 +79,7 @@ def test_detail_page_validates() -> None:
     assert book.stock == 22
     assert book.description.startswith("It's hard to imagine a world without")
     assert not book.description.endswith("...more")
+    assert book.description.count("It's hard to imagine a world without") == 1
     assert book.url == url
 
 

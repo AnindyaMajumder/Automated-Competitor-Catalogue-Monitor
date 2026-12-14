@@ -135,6 +135,38 @@ def test_naive_scraped_at_rejected() -> None:
         Book(**raw_book(scraped_at=datetime(2026, 12, 14)))
 
 
+# The site's truncated preview copy is removed, leaving the full description once.
+def test_repeated_preview_removed() -> None:
+    full = "People think they know me. " * 12 + "They do not."
+    preview = full[:250]
+    assert Book(**raw_book(description=f"{preview} {full} ...more")).description == full.strip()
+
+
+# A preview that dropped non-breaking spaces still matches the full text it repeats.
+def test_repeated_preview_with_nbsp_removed() -> None:
+    full = (
+        "An unflinching study of how we look at poverty in America\xa0In this book. " * 5 + "End."
+    )
+    preview = full.replace("\xa0", "")[:240]
+    cleaned = Book(**raw_book(description=f"{preview} {full}")).description
+    assert cleaned == " ".join(full.split())
+
+
+# Invisible characters (soft hyphens, byte-order marks) are removed from descriptions.
+def test_invisible_characters_removed() -> None:
+    book = Book(**raw_book(description="keeps con\xadfi\xaddences.\ufeffA beautiful book"))
+    assert book.description == "keeps confidences.A beautiful book"
+
+
+# Descriptions without a preview copy, or that merely repeat a phrase, are left unchanged.
+@pytest.mark.parametrize(
+    "text",
+    ["A short blurb.", "Love is patient. Love is kind. " * 12 + "And then the story ends."],
+)
+def test_description_without_preview_unchanged(text: str) -> None:
+    assert Book(**raw_book(description=text)).description == text.strip()
+
+
 # The site's "...more" truncation marker is removed from descriptions.
 def test_more_marker_stripped() -> None:
     book = Book(**raw_book(description="A fine poetry collection. ...more"))
