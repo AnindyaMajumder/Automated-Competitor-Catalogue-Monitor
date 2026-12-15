@@ -119,7 +119,7 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync                                          # install
-echo "GEMINI_API_KEY=your-key" > .env            # free key from Google AI Studio
+cp .env.example .env                             # then set GEMINI_API_KEY (free key from Google AI Studio)
 
 uv run python -m catalogue run                   # full pipeline: crawl, validate, classify, monitor
 uv run python -m catalogue summary               # this week's report as Markdown
