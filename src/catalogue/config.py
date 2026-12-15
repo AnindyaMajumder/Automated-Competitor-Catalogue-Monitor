@@ -64,15 +64,20 @@ class PathsConfig(StrictModel):
     def from_repo_root(cls, value: Path) -> Path:
         return ROOT / value
 
-    # Dated raw crawl files and their expected-count files.
+    # Latest crawl as scraped, one book per line (overwritten each crawl).
     @property
-    def raw_dir(self) -> Path:
-        return self.staging_dir / "raw"
+    def raw_books(self) -> Path:
+        return self.staging_dir / "books.jsonl"
+
+    # Latest crawl's "N results" counts per category and site-wide.
+    @property
+    def raw_expected(self) -> Path:
+        return self.staging_dir / "expected.json"
 
     # Current validated dataset with AI columns.
     @property
     def clean_csv(self) -> Path:
-        return self.staging_dir / "clean" / "catalogue.csv"
+        return self.staging_dir / "catalogue.csv"
 
     # Rejected rows and completeness checks from the last validation.
     @property
@@ -114,10 +119,10 @@ class PathsConfig(StrictModel):
     def changes_dir(self) -> Path:
         return self.data_dir / "changes"
 
-    # Edited copy and change report of the seeded demo.
+    # Change report of the seeded demo.
     @property
-    def demo_dir(self) -> Path:
-        return self.staging_dir / "demo"
+    def demo_changes(self) -> Path:
+        return self.staging_dir / "demo_changes.csv"
 
 
 class Config(StrictModel):

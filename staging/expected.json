@@ -1,0 +1,257 @@
+[
+{
+  "scope": "site",
+  "name": "All products",
+  "count": 1000
+},
+{
+  "scope": "category",
+  "name": "Crime",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Erotica",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Cultural",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Politics",
+  "count": 3
+},
+{
+  "scope": "category",
+  "name": "Health",
+  "count": 4
+},
+{
+  "scope": "category",
+  "name": "Novels",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Short Stories",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Suspense",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Christian",
+  "count": 3
+},
+{
+  "scope": "category",
+  "name": "Historical",
+  "count": 2
+},
+{
+  "scope": "category",
+  "name": "Self Help",
+  "count": 5
+},
+{
+  "scope": "category",
+  "name": "Academic",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Spirituality",
+  "count": 6
+},
+{
+  "scope": "category",
+  "name": "Contemporary",
+  "count": 3
+},
+{
+  "scope": "category",
+  "name": "Thriller",
+  "count": 11
+},
+{
+  "scope": "category",
+  "name": "Biography",
+  "count": 5
+},
+{
+  "scope": "category",
+  "name": "Business",
+  "count": 12
+},
+{
+  "scope": "category",
+  "name": "Christian Fiction",
+  "count": 6
+},
+{
+  "scope": "category",
+  "name": "Food and Drink",
+  "count": 30
+},
+{
+  "scope": "category",
+  "name": "History",
+  "count": 18
+},
+{
+  "scope": "category",
+  "name": "Horror",
+  "count": 17
+},
+{
+  "scope": "category",
+  "name": "Humor",
+  "count": 10
+},
+{
+  "scope": "category",
+  "name": "Adult Fiction",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Parenting",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Autobiography",
+  "count": 9
+},
+{
+  "scope": "category",
+  "name": "Psychology",
+  "count": 7
+},
+{
+  "scope": "category",
+  "name": "Art",
+  "count": 8
+},
+{
+  "scope": "category",
+  "name": "Paranormal",
+  "count": 1
+},
+{
+  "scope": "category",
+  "name": "Poetry",
+  "count": 19
+},
+{
+  "scope": "category",
+  "name": "Science",
+  "count": 14
+},
+{
+  "scope": "category",
+  "name": "Young Adult",
+  "count": 54
+},
+{
+  "scope": "category",
+  "name": "New Adult",
+  "count": 6
+},
+{
+  "scope": "category",
+  "name": "Fantasy",
+  "count": 48
+},
+{
+  "scope": "category",
+  "name": "Add a comment",
+  "count": 67
+},
+{
+  "scope": "category",
+  "name": "Sports and Games",
+  "count": 5
+},
+{
+  "scope": "category",
+  "name": "Science Fiction",
+  "count": 16
+},
+{
+  "scope": "category",
+  "name": "Default",
+  "count": 152
+},
+{
+  "scope": "category",
+  "name": "Music",
+  "count": 13
+},
+{
+  "scope": "category",
+  "name": "Nonfiction",
+  "count": 110
+},
+{
+  "scope": "category",
+  "name": "Religion",
+  "count": 7
+},
+{
+  "scope": "category",
+  "name": "Childrens",
+  "count": 29
+},
+{
+  "scope": "category",
+  "name": "Fiction",
+  "count": 65
+},
+{
+  "scope": "category",
+  "name": "Womens Fiction",
+  "count": 17
+},
+{
+  "scope": "category",
+  "name": "Romance",
+  "count": 35
+},
+{
+  "scope": "category",
+  "name": "Philosophy",
+  "count": 11
+},
+{
+  "scope": "category",
+  "name": "Classics",
+  "count": 19
+},
+{
+  "scope": "category",
+  "name": "Sequential Art",
+  "count": 75
+},
+{
+  "scope": "category",
+  "name": "Historical Fiction",
+  "count": 26
+},
+{
+  "scope": "category",
+  "name": "Mystery",
+  "count": 32
+},
+{
+  "scope": "category",
+  "name": "Travel",
+  "count": 11
+}
+]

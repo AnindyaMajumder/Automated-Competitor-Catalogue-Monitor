@@ -12,7 +12,7 @@ from catalogue.extract.crawl import scrapy_settings
 def test_repo_config_loads() -> None:
     config = load_config()
     assert config.crawl.concurrent_requests >= 1
-    assert config.paths.raw_dir == ROOT / "staging" / "raw"
+    assert config.paths.raw_books == ROOT / "staging" / "books.jsonl"
 
 
 # A misspelled key fails at startup instead of being silently ignored.

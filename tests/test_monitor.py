@@ -124,8 +124,7 @@ def test_demo_stage(tmp_path: Path, capsys) -> None:
     write_csv_rows([row(f"u{i:02d}", "15.00") for i in range(20)], config.paths.clean_csv, FIELDS)
     assert demo_stage(config) is True
     assert "3 new, 2 removed, 5 price changes" in capsys.readouterr().out
-    assert len(read_csv_rows(config.paths.demo_dir / "last_week.csv")) == 20 - 3 + 2
-    assert len(read_csv_rows(config.paths.demo_dir / "changes.csv")) == 10
+    assert len(read_csv_rows(config.paths.demo_changes)) == 10
 
 
 VALIDATION = {

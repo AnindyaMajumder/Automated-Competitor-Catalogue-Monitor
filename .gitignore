@@ -224,9 +224,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Project: generated pipeline outputs (regenerate with `python -m catalogue run`).
-# data/ (weekly snapshots + changes) and staging/ai/, staging/demo/ stay tracked: history, diff baseline, AI label cache.
-staging/raw/
-staging/clean/
-staging/validation_report.json
+# Project: run logs. data/ and staging/ are committed; git history is their weekly archive.
 logs/

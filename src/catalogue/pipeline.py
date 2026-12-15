@@ -2,7 +2,6 @@ import json
 import os
 import shutil
 from datetime import UTC, datetime
-from pathlib import Path
 
 from catalogue.ai import (
     AI_FIELDS,
@@ -38,18 +37,12 @@ from catalogue.monitor import (
 )
 
 
-# Find the newest raw crawl feed and its matching expected-count file.
-def latest_raw(raw_dir: Path) -> tuple[Path, Path]:
-    feeds = sorted(raw_dir.glob("????-??-??.jsonl"))
-    if not feeds:
-        raise FileNotFoundError(f"no raw crawl in {raw_dir}; run `catalogue crawl` first")
-    return feeds[-1], feeds[-1].with_name(f"{feeds[-1].stem}_expected.json")
-
-
-# Validate the newest crawl, print a one-line verdict, and return whether it is complete.
+# Validate the latest crawl, print a one-line verdict, and return whether it is complete.
 def validate_stage(config: Config) -> bool:
     paths = config.paths
-    report = validate(*latest_raw(paths.raw_dir), paths.clean_csv, paths.validation_report)
+    if not paths.raw_books.exists():
+        raise FileNotFoundError(f"no crawl at {paths.raw_books}; run `catalogue crawl` first")
+    report = validate(paths.raw_books, paths.raw_expected, paths.clean_csv, paths.validation_report)
     failed = [name for name, check in report["checks"].items() if not check["passed"]]
     stated = report["checks"]["total_matches_site"]["stated"]
     verdict = "COMPLETE" if report["complete"] else f"INCOMPLETE (failed: {', '.join(failed)})"
@@ -188,10 +181,8 @@ def monitor_stage(config: Config, today: str | None = None) -> bool:
 def demo_stage(config: Config) -> bool:
     paths, demo = config.paths, config.monitor.demo
     current = read_csv_rows(paths.clean_csv)
-    last_week = demo_last_week(current, demo)
-    write_csv_rows(last_week, paths.demo_dir / "last_week.csv", list(current[0]))
-    changes = diff(last_week, current)
-    write_csv_rows(changes, paths.demo_dir / "changes.csv", CHANGE_FIELDS)
+    changes = diff(demo_last_week(current, demo), current)
+    write_csv_rows(changes, paths.demo_changes, CHANGE_FIELDS)
     expected = {"new": demo.new, "removed": demo.removed, "price_changed": demo.price_changes}
     passed = count_changes(changes) == expected
     print(

@@ -1,4 +1,3 @@
-from datetime import UTC, datetime
 from pathlib import Path
 
 from scrapy import signals
@@ -44,11 +43,9 @@ def scrapy_settings(config: Config, books_feed: Path, expected_feed: Path, dev: 
     return settings
 
 
-# Crawl the whole site into today's raw book feed and expected-count feed; return both paths.
+# Crawl the whole site into the raw book feed and expected-count feed; return both paths.
 def run_crawl(config: Config, dev: bool = False) -> tuple[Path, Path]:
-    today = datetime.now(UTC).date().isoformat()
-    books_feed = config.paths.raw_dir / f"{today}.jsonl"
-    expected_feed = config.paths.raw_dir / f"{today}_expected.json"
+    books_feed, expected_feed = config.paths.raw_books, config.paths.raw_expected
     config.paths.log_dir.mkdir(parents=True, exist_ok=True)
     process = CrawlerProcess(scrapy_settings(config, books_feed, expected_feed, dev))
     crawler = process.create_crawler(BooksSpider)

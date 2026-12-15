@@ -36,7 +36,7 @@ Each decision states the choice and the reason for it.
 | **UPC** as the product key | The site's own unique ID. Titles and URLs can change; the UPC does not, so week-to-week matching stays correct. |
 | Crawl path independent of the completeness check | Books are found through the 50 catalogue pages; expected counts are read separately from each category page. A missed page cannot hide itself. |
 | Rate cap: 8 parallel requests, minimum 0.1 s gap | The gap caps the crawl at 10 requests/second on any network. Without it, GitHub's fast network reached ~70 requests/second, which is not a reasonable rate. |
-| Raw output saved unchanged (`staging/raw/`) | Cleaning rules can be fixed and re-run without crawling again. |
+| Raw output saved unchanged (`staging/books.jsonl`) | Cleaning rules can be fixed and re-run without crawling again; git history keeps every week's crawl. |
 
 ### Clean and validate
 
@@ -106,13 +106,16 @@ data/                    deliverables
   snapshots/             weekly full dataset
   changes/               weekly change reports
 staging/                 pipeline internals
+  books.jsonl, expected.json, catalogue.csv, validation_report.json   stage handoff files
   ai/                    AI label cache, accuracy results, review sheet
-  demo/                  edited copy and its change report
-.github/workflows/       ci.yml (tests on every push), weekly.yml (Monday run)
+  demo_changes.csv       change report of the edited-copy demo
+.github/workflows/       ci.yml (tests on every push), scheduled-run.yml (Mondays by default)
 ```
 
-Generated working files (`staging/raw/`, `staging/clean/`, `staging/validation_report.json`, `logs/`)
-are not committed; each weekly run keeps them for 90 days as a downloadable artifact.
+`staging/` holds the files each stage hands to the next (`books.jsonl` and `expected.json` from the
+crawl, `catalogue.csv`, `validation_report.json`). They keep fixed names and are overwritten and
+committed every week, so git history is their archive. Only `logs/` is not committed; each weekly
+run keeps it for 90 days as a downloadable artifact.
 
 ## Running it
 
@@ -130,7 +133,7 @@ Individual stages:
 
 | Command | Does |
 |---|---|
-| `crawl [--dev]` | Collect all products into `staging/raw/` (`--dev` caches pages on disk) |
+| `crawl [--dev]` | Collect all products into `staging/books.jsonl` (`--dev` caches pages on disk) |
 | `validate` | Clean the newest crawl and prove it is complete |
 | `classify` | Give vague-category books an AI category (cached books are skipped) |
 | `monitor` | Save this week's snapshot and list changes since last week |
@@ -148,8 +151,8 @@ uv run pytest -m live             # check the live site still parses
 
 ## Weekly automation
 
-- **When:** every Monday 06:00 UTC, or on demand: GitHub → *Actions* → *Weekly catalogue monitor* → *Run workflow*.
-- **Where to read results:** open the latest run of *Weekly catalogue monitor*. The page shows the week's counts, the completeness checks and a table of all changes, with a link to the full dataset.
+- **When:** every Monday 06:00 UTC (the cron line in `scheduled-run.yml`; change it there), or on demand: GitHub → *Actions* → *Scheduled catalogue run* → *Run workflow*.
+- **Where to read results:** open the latest run of *Scheduled catalogue run*. The page shows the week's counts, the completeness checks and a table of all changes, with a link to the full dataset.
 - **If it fails:** GitHub emails the repository owner. Nothing is committed from a failed run.
 
 ## Data dictionary

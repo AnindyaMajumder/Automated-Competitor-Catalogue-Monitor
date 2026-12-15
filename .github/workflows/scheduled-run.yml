@@ -1,7 +1,9 @@
-# Weekly competitor catalogue run: crawl, validate, AI-label new vague books, flag changes, commit history.
-name: Weekly catalogue monitor
+# Scheduled competitor catalogue run: crawl, validate, AI-label new vague books, flag changes, commit history.
+name: Scheduled catalogue run
 
 on:
+  # Run cadence is set ONLY here; the pipeline diffs against the previous snapshot whatever the gap.
+  # e.g. daily "0 6 * * *", twice a month "0 6 1,15 * *". Times are UTC.
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
   workflow_dispatch: # "Run workflow" button for on-demand runs
@@ -10,7 +12,7 @@ permissions:
   contents: write # needed to commit the weekly snapshot
 
 concurrency:
-  group: weekly-monitor
+  group: scheduled-run
   cancel-in-progress: false
 
 jobs:
@@ -33,24 +35,20 @@ jobs:
       - name: Crawl, validate, classify and flag changes
         run: uv run python -m catalogue run
 
-      - name: Keep raw outputs for audit (90 days)
+      - name: Keep run logs for audit (90 days)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: weekly-run-${{ github.run_id }}
-          path: |
-            staging/raw/
-            staging/clean/
-            staging/validation_report.json
-            logs/
+          name: scheduled-run-${{ github.run_id }}
+          path: logs/
           retention-days: 90
           if-no-files-found: ignore
 
-      - name: Commit this week's snapshot, changes and AI labels
+      - name: Commit this week's data and stage files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in data/snapshots data/changes staging/ai; do
+          for path in data staging; do
             if [ -e "$path" ]; then git add "$path"; fi
           done
           if git diff --cached --quiet; then
