@@ -3,7 +3,7 @@
 
 crawl:
   concurrent_requests: 8                # max parallel requests to the site
-  download_delay: 0                     # fixed gap between requests in seconds (0 = AutoThrottle decides)
+  download_delay: 0.1                   # minimum gap between requests: caps the crawl at 10 req/s on any network
   autothrottle_start_delay: 0.25        # initial gap before AutoThrottle has measured latency
   autothrottle_target_concurrency: 4    # average parallel requests AutoThrottle aims for
   retry_times: 3                        # retries per failed request
