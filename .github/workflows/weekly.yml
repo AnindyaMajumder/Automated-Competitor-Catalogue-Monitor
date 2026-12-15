@@ -39,9 +39,9 @@ jobs:
         with:
           name: weekly-run-${{ github.run_id }}
           path: |
-            data/raw/
-            data/clean/
-            data/validation_report.json
+            staging/raw/
+            staging/clean/
+            staging/validation_report.json
             logs/
           retention-days: 90
           if-no-files-found: ignore
@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in data/snapshots data/changes data/ai; do
+          for path in data/snapshots data/changes staging/ai; do
             if [ -e "$path" ]; then git add "$path"; fi
           done
           if git diff --cached --quiet; then

@@ -11,7 +11,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="catalogue")
     commands = parser.add_subparsers(dest="command", required=True)
     for name, help_text in [
-        ("crawl", "crawl books.toscrape.com into data/raw/"),
+        ("crawl", "crawl books.toscrape.com into staging/raw/"),
         ("run", "run the full pipeline end to end"),
     ]:
         command = commands.add_parser(name, help=help_text)

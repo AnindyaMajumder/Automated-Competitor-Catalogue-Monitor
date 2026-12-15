@@ -11,19 +11,9 @@ from catalogue.pipeline import classify_stage, latest_raw, validate_stage
 
 # A config whose data paths all point into a temporary directory.
 def tmp_config(tmp_path: Path) -> Config:
+    (tmp_path / "staging").mkdir()
     paths = PathsConfig(
-        raw_dir=tmp_path / "raw",
-        clean_csv=tmp_path / "clean" / "catalogue.csv",
-        validation_report=tmp_path / "validation_report.json",
-        log_dir=tmp_path / "logs",
-        ai_cache=tmp_path / "ai" / "ai_cache.json",
-        prompt_log=tmp_path / "logs" / "prompt_log.jsonl",
-        eval_results=tmp_path / "ai" / "eval_results.json",
-        manual_review=tmp_path / "ai" / "manual_review.csv",
-        review_results=tmp_path / "ai" / "review_results.json",
-        snapshots_dir=tmp_path / "snapshots",
-        changes_dir=tmp_path / "changes",
-        demo_dir=tmp_path / "demo",
+        data_dir=tmp_path / "data", staging_dir=tmp_path / "staging", log_dir=tmp_path / "logs"
     )
     base = load_config()
     return Config(crawl=base.crawl, ai=base.ai, eval=base.eval, monitor=base.monitor, paths=paths)

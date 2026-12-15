@@ -37,15 +37,6 @@ monitor:
     price_changes: 5                    # prices altered in the copy -> flagged as price changes
 
 paths:                                  # relative to the repository root
-  raw_dir: data/raw
-  clean_csv: data/clean/catalogue.csv
-  validation_report: data/validation_report.json
+  data_dir: data                        # deliverables: weekly snapshots/ and changes/
+  staging_dir: staging                  # pipeline internals: raw/, clean/, ai/, demo/
   log_dir: logs
-  ai_cache: data/ai/ai_cache.json
-  prompt_log: logs/prompt_log.jsonl
-  eval_results: data/ai/eval_results.json
-  manual_review: data/ai/manual_review.csv
-  review_results: data/ai/review_results.json
-  snapshots_dir: data/snapshots
-  changes_dir: data/changes
-  demo_dir: data/demo

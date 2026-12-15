@@ -36,7 +36,7 @@ Each decision states the choice and the reason for it.
 | **UPC** as the product key | The site's own unique ID. Titles and URLs can change; the UPC does not, so week-to-week matching stays correct. |
 | Crawl path independent of the completeness check | Books are found through the 50 catalogue pages; expected counts are read separately from each category page. A missed page cannot hide itself. |
 | Rate cap: 8 parallel requests, minimum 0.1 s gap | The gap caps the crawl at 10 requests/second on any network. Without it, GitHub's fast network reached ~70 requests/second, which is not a reasonable rate. |
-| Raw output saved unchanged (`data/raw/`) | Cleaning rules can be fixed and re-run without crawling again. |
+| Raw output saved unchanged (`staging/raw/`) | Cleaning rules can be fixed and re-run without crawling again. |
 
 ### Clean and validate
 
@@ -60,7 +60,7 @@ Each decision states the choice and the reason for it.
 | Confidence as High / Medium / Low with a one-line reason | Percentages self-reported by a language model look precise but are poorly calibrated; three bands are easier to act on. The reason makes every label checkable. |
 | Batches of 20, temperature 0, paced to the free-tier limit | Fewer requests, repeatable answers, and the run stays within free-tier limits. |
 | Primary model `gemini-3.8-flash`, fallback `gemini-3.5-flash-lite` | On overload the run switches to the fallback for the rest of the run. Every label records which model produced it. |
-| Labels cached by UPC (`data/ai/ai_cache.json`) | Weekly runs only label new books: stable results, minimal API use. Labels are redone automatically when the prompt or model changes. |
+| Labels cached by UPC (`staging/ai/ai_cache.json`) | Weekly runs only label new books: stable results, minimal API use. Labels are redone automatically when the prompt or model changes. |
 | Original category kept; AI columns added | Nothing is overwritten. `category_final` = AI category for vague books, the original otherwise. |
 
 **How accuracy is measured**
@@ -102,16 +102,17 @@ src/catalogue/
   monitor.py             4. Automate: weekly comparison, change demo, run report
   pipeline.py            runs the stages in order; cli.py is the command line
 tests/                   unit, real-Gemini and live-site tests
-data/
-  snapshots/             weekly full dataset (the deliverable)
+data/                    deliverables
+  snapshots/             weekly full dataset
   changes/               weekly change reports
-  ai/                    AI labels, accuracy results, review sheet
+staging/                 pipeline internals
+  ai/                    AI label cache, accuracy results, review sheet
   demo/                  edited copy and its change report
 .github/workflows/       ci.yml (tests on every push), weekly.yml (Monday run)
 ```
 
-Generated working files (`data/raw/`, `data/clean/`, `data/validation_report.json`, `logs/`) are
-not committed; each weekly run keeps them for 90 days as a downloadable artifact.
+Generated working files (`staging/raw/`, `staging/clean/`, `staging/validation_report.json`, `logs/`)
+are not committed; each weekly run keeps them for 90 days as a downloadable artifact.
 
 ## Running it
 
@@ -129,7 +130,7 @@ Individual stages:
 
 | Command | Does |
 |---|---|
-| `crawl [--dev]` | Collect all products into `data/raw/` (`--dev` caches pages on disk) |
+| `crawl [--dev]` | Collect all products into `staging/raw/` (`--dev` caches pages on disk) |
 | `validate` | Clean the newest crawl and prove it is complete |
 | `classify` | Give vague-category books an AI category (cached books are skipped) |
 | `monitor` | Save this week's snapshot and list changes since last week |

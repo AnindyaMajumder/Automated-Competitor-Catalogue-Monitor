@@ -54,24 +54,70 @@ class MonitorConfig(StrictModel):
 
 
 class PathsConfig(StrictModel):
-    raw_dir: Path
-    clean_csv: Path
-    validation_report: Path
+    data_dir: Path
+    staging_dir: Path
     log_dir: Path
-    ai_cache: Path
-    prompt_log: Path
-    eval_results: Path
-    manual_review: Path
-    review_results: Path
-    snapshots_dir: Path
-    changes_dir: Path
-    demo_dir: Path
 
-    # Resolve every configured path against the repository root.
+    # Resolve every configured folder against the repository root.
     @field_validator("*")
     @classmethod
     def from_repo_root(cls, value: Path) -> Path:
         return ROOT / value
+
+    # Dated raw crawl files and their expected-count files.
+    @property
+    def raw_dir(self) -> Path:
+        return self.staging_dir / "raw"
+
+    # Current validated dataset with AI columns.
+    @property
+    def clean_csv(self) -> Path:
+        return self.staging_dir / "clean" / "catalogue.csv"
+
+    # Rejected rows and completeness checks from the last validation.
+    @property
+    def validation_report(self) -> Path:
+        return self.staging_dir / "validation_report.json"
+
+    # AI labels cached by UPC.
+    @property
+    def ai_cache(self) -> Path:
+        return self.staging_dir / "ai" / "ai_cache.json"
+
+    # Every Gemini request and response.
+    @property
+    def prompt_log(self) -> Path:
+        return self.log_dir / "prompt_log.jsonl"
+
+    # Gold-set accuracy results.
+    @property
+    def eval_results(self) -> Path:
+        return self.staging_dir / "ai" / "eval_results.json"
+
+    # Manual review sheet of AI labels.
+    @property
+    def manual_review(self) -> Path:
+        return self.staging_dir / "ai" / "manual_review.csv"
+
+    # Score of the manual review sheet.
+    @property
+    def review_results(self) -> Path:
+        return self.staging_dir / "ai" / "review_results.json"
+
+    # Weekly full-dataset snapshots.
+    @property
+    def snapshots_dir(self) -> Path:
+        return self.data_dir / "snapshots"
+
+    # Weekly change reports.
+    @property
+    def changes_dir(self) -> Path:
+        return self.data_dir / "changes"
+
+    # Edited copy and change report of the seeded demo.
+    @property
+    def demo_dir(self) -> Path:
+        return self.staging_dir / "demo"
 
 
 class Config(StrictModel):
