@@ -2,6 +2,7 @@
 name = "catalogue"
 version = "0.1.0"
 description = "Weekly competitor catalogue monitor for books.toscrape.com"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "scrapy>=2.11",
