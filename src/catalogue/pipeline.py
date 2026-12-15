@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 from datetime import UTC, datetime
 from pathlib import Path
@@ -24,7 +25,7 @@ from catalogue.ai_eval import (
     score_review,
 )
 from catalogue.clean import FIELDS, read_csv_rows, validate, write_csv_rows
-from catalogue.config import Config, load_env_file
+from catalogue.config import ROOT, Config, load_env_file
 from catalogue.extract.crawl import run_crawl
 from catalogue.monitor import (
     CHANGE_FIELDS,
@@ -33,6 +34,7 @@ from catalogue.monitor import (
     describe_changes,
     diff,
     previous_snapshot,
+    summary_markdown,
 )
 
 
@@ -198,6 +200,36 @@ def demo_stage(config: Config) -> bool:
         f"{'PASS' if passed else 'FAIL'}"
     )
     return passed
+
+
+# Print this week's results as Markdown (the weekly GitHub run page shows it to the manager).
+def summary_stage(config: Config, today: str | None = None) -> bool:
+    paths = config.paths
+    today = today or datetime.now(UTC).date().isoformat()
+    snapshot = paths.snapshots_dir / f"{today}.csv"
+    rows = read_csv_rows(snapshot)
+    previous = previous_snapshot(paths.snapshots_dir, today)
+    changes_file = paths.changes_dir / f"{today}.csv"
+    changes = read_csv_rows(changes_file) if previous and changes_file.exists() else []
+    relative = (
+        snapshot.relative_to(ROOT) if snapshot.is_relative_to(ROOT) else snapshot
+    ).as_posix()
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    link = f"[{relative}](https://github.com/{repo}/blob/main/{relative})" if repo else relative
+    validation = json.loads(paths.validation_report.read_text())
+    print(
+        summary_markdown(
+            today,
+            products=len(rows),
+            ai_labelled=sum(1 for row in rows if row.get("ai_category")),
+            validation=validation,
+            previous_date=previous.stem if previous else None,
+            changes=changes,
+            dataset_link=link,
+        ),
+        end="",
+    )
+    return True
 
 
 # Run every stage in order, stopping at the first one that fails.

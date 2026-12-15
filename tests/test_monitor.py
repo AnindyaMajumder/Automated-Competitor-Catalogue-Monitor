@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from test_pipeline import clean_row, tmp_config
@@ -10,8 +11,9 @@ from catalogue.monitor import (
     describe_changes,
     diff,
     previous_snapshot,
+    summary_markdown,
 )
-from catalogue.pipeline import demo_stage, monitor_stage
+from catalogue.pipeline import demo_stage, monitor_stage, summary_stage
 
 
 # A catalogue row with a given UPC and price.
@@ -76,7 +78,7 @@ def test_monitor_stage_baseline_then_changes(tmp_path: Path, capsys) -> None:
 
     write_csv_rows([row("a", "12.00"), row("c", "30.00")], config.paths.clean_csv, FIELDS)
     assert monitor_stage(config, today="2026-12-14") is True
-    assert "1 new, 1 removed, 1 price changes vs 2026-12-07" in capsys.readouterr().out
+    assert "1 new, 1 removed, 1 price change vs 2026-12-07" in capsys.readouterr().out
     report = read_csv_rows(config.paths.changes_dir / "2026-12-14.csv")
     assert {(c["change_type"], c["upc"]) for c in report} == {
         ("new", "c"),
@@ -94,7 +96,7 @@ def test_monitor_stage_same_day_rerun(tmp_path: Path, capsys) -> None:
     write_csv_rows([row("a", "11.00")], config.paths.clean_csv, FIELDS)
     monitor_stage(config, today="2026-12-14")
     monitor_stage(config, today="2026-12-14")
-    assert capsys.readouterr().out.count("1 price changes vs 2026-12-07") == 2
+    assert capsys.readouterr().out.count("1 price change vs 2026-12-07") == 2
 
 
 DEMO = DemoConfig(seed=7, new=3, removed=2, price_changes=5)
@@ -124,3 +126,61 @@ def test_demo_stage(tmp_path: Path, capsys) -> None:
     assert "3 new, 2 removed, 5 price changes" in capsys.readouterr().out
     assert len(read_csv_rows(config.paths.demo_dir / "last_week.csv")) == 20 - 3 + 2
     assert len(read_csv_rows(config.paths.demo_dir / "changes.csv")) == 10
+
+
+VALIDATION = {
+    "complete": True,
+    "checks": {
+        "total_matches_site": {"stated": 1000},
+        "categories_match_site": {"categories": 50},
+    },
+}
+
+
+# Render a summary for the given changes and previous snapshot date.
+def render(changes: list[dict], previous: str | None = "2026-12-15") -> str:
+    return summary_markdown("2026-12-22", 1000, 219, VALIDATION, previous, changes, "data.csv")
+
+
+# A week with changes gets a headline count and one table row per change, with signed deltas.
+def test_summary_lists_changes() -> None:
+    changes = diff(
+        [row("up", "10.00"), row("down", "40.00"), row("gone", "5.00")],
+        [row("up", "12.50"), row("down", "30.00"), row("new", "7.00")],
+    )
+    text = render(changes)
+    assert text.startswith("## Week of 2026-12-22: 1 new · 1 removed · 2 price changes")
+    assert "1,000 of 1,000 products" in text
+    assert "| Price up | Book up | Poetry | £10.00 | £12.50 | +£2.50 (+25.0%) |" in text
+    assert "| Price down | Book down | Poetry | £40.00 | £30.00 | -£10.00 (-25.0%) |" in text
+    assert "| New | Book new | Poetry |  | £7.00 |  |" in text
+    assert "| Removed | Book gone | Poetry | £5.00 |  |  |" in text
+
+
+# Quiet weeks and the first baseline week each get a clear one-line message.
+def test_summary_quiet_and_baseline_weeks() -> None:
+    assert "No new, removed or repriced products since 2026-12-15." in render([])
+    baseline = render([], previous=None)
+    assert baseline.startswith("## Week of 2026-12-22: first snapshot (baseline)")
+    assert "Changes are reported from next week" in baseline
+
+
+# Pipes in titles are escaped so they cannot break the table.
+def test_summary_escapes_pipes() -> None:
+    changes = diff([], [{**row("a", "1.00"), "title": "Odd | Title"}])
+    assert "Odd \\| Title" in render(changes)
+
+
+# The summary stage reads the week's snapshot, changes and validation report.
+def test_summary_stage(tmp_path: Path, capsys) -> None:
+    config = tmp_config(tmp_path)
+    config.paths.validation_report.write_text(json.dumps(VALIDATION))
+    write_csv_rows([row("a", "10.00")], config.paths.clean_csv, FIELDS)
+    monitor_stage(config, today="2026-12-15")
+    write_csv_rows([row("a", "11.00")], config.paths.clean_csv, FIELDS)
+    monitor_stage(config, today="2026-12-22")
+    capsys.readouterr()
+    assert summary_stage(config, today="2026-12-22") is True
+    out = capsys.readouterr().out
+    assert "0 new · 0 removed · 1 price change" in out
+    assert "+£1.00 (+10.0%)" in out

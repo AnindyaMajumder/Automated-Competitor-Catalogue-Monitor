@@ -67,9 +67,9 @@ def count_changes(changes: list[dict]) -> dict[str, int]:
 # Describe change counts as "3 new, 2 removed, 5 price changes".
 def describe_changes(changes: list[dict]) -> str:
     counts = count_changes(changes)
-    return (
-        f"{counts['new']} new, {counts['removed']} removed, {counts['price_changed']} price changes"
-    )
+    repriced = counts["price_changed"]
+    plural = "" if repriced == 1 else "s"
+    return f"{counts['new']} new, {counts['removed']} removed, {repriced} price change{plural}"
 
 
 # Find the newest dated snapshot strictly older than `today` (None on the first run).
@@ -107,3 +107,75 @@ def demo_last_week(rows: list[dict], demo: DemoConfig) -> list[dict]:
             row = {**row, "price": str(old_price.quantize(Decimal("0.01")))}
         last_week.append(row)
     return last_week + [fake_product(ordered[0], n) for n in range(1, demo.removed + 1)]
+
+
+# Escape characters that would break a Markdown table cell.
+def cell(text: str) -> str:
+    return text.replace("|", "\\|")
+
+
+# Format a price as "£12.34", or an empty string when absent.
+def money(value: str) -> str:
+    return f"£{value}" if value else ""
+
+
+# Describe one change as a Markdown table row.
+def change_row(change: dict) -> str:
+    kind = change["change_type"]
+    if kind == "price_changed":
+        rising = not change["change_gbp"].startswith("-")
+        label = "Price up" if rising else "Price down"
+        sign = "+" if rising else "-"
+        amount = (
+            f"{sign}£{change['change_gbp'].lstrip('-')} ({sign}{change['change_pct'].lstrip('-')}%)"
+        )
+    else:
+        label, amount = kind.capitalize(), ""
+    cells = [
+        label,
+        cell(change["title"]),
+        cell(change["category_final"]),
+        money(change["old_price"]),
+        money(change["new_price"]),
+        amount,
+    ]
+    return "| " + " | ".join(cells) + " |"
+
+
+# Render one week's results as Markdown for the GitHub run page.
+def summary_markdown(
+    today: str,
+    products: int,
+    ai_labelled: int,
+    validation: dict,
+    previous_date: str | None,
+    changes: list[dict],
+    dataset_link: str,
+) -> str:
+    checks = validation["checks"]
+    complete = "✅" if validation["complete"] else "❌"
+    stated = checks["total_matches_site"]["stated"]
+    categories = checks["categories_match_site"]["categories"]
+    lines = [f"## Week of {today}: {describe_changes(changes).replace(', ', ' · ')}", ""]
+    if previous_date is None:
+        lines[0] = f"## Week of {today}: first snapshot (baseline)"
+    lines += [
+        f"- {complete} Dataset complete: {products:,} of {stated:,} products; "
+        f"{categories} category counts checked against the site",
+        f"- ✅ AI categories: {ai_labelled:,} products moved out of vague categories",
+        f"- 📄 Full dataset: {dataset_link}",
+        "",
+    ]
+    if previous_date is None:
+        lines.append("Changes are reported from next week, against this baseline.")
+    elif not changes:
+        lines.append(f"No new, removed or repriced products since {previous_date}.")
+    else:
+        lines += [
+            f"### Changes since {previous_date}",
+            "",
+            "| Change | Title | Category | Old price | New price | Difference |",
+            "|---|---|---|---|---|---|",
+            *(change_row(change) for change in changes),
+        ]
+    return "\n".join(lines) + "\n"
