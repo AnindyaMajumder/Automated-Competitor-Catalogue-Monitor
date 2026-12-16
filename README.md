@@ -21,7 +21,7 @@ products   data complete   vague categories   with last week + dated CSVs
 | AI accuracy, strict test | 64% exact match on 100 books with known categories (gate: 55%) |
 | AI accuracy, review of 11 labels | 10 of 11 correct (90.9%) |
 | Change detection demo | exactly 3 new, 2 removed, 5 price changes flagged on an edited copy |
-| Tests | 105 (97 offline, 7 call the real Gemini API, 1 checks the live site) |
+| Tests | 109 (99 offline, 9 call the real Gemini API, 1 checks the live site) |
 
 ## Engineering decisions
 

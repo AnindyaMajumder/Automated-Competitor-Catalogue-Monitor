@@ -201,6 +201,9 @@ def summary_stage(config: Config, today: str | None = None) -> bool:
     paths = config.paths
     today = today or datetime.now(UTC).date().isoformat()
     snapshot = paths.snapshots_dir / f"{today}.csv"
+    if not snapshot.exists():
+        print(f"summary: no snapshot for {today}, run `catalogue monitor` first")
+        return False
     rows = read_csv_rows(snapshot)
     previous = previous_snapshot(paths.snapshots_dir, today)
     changes_file = paths.changes_dir / f"{today}.csv"

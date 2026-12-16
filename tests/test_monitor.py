@@ -183,3 +183,9 @@ def test_summary_stage(tmp_path: Path, capsys) -> None:
     out = capsys.readouterr().out
     assert "0 new · 0 removed · 1 price change" in out
     assert "+£1.00 (+10.0%)" in out
+
+
+# Without today's snapshot the summary stage fails with a hint instead of a traceback.
+def test_summary_stage_requires_todays_snapshot(tmp_path: Path, capsys) -> None:
+    assert summary_stage(tmp_config(tmp_path), today="2026-12-22") is False
+    assert "no snapshot for 2026-12-22, run `catalogue monitor` first" in capsys.readouterr().out
