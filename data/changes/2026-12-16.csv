@@ -1,1 +1,11 @@
 change_type,upc,title,category_final,old_price,new_price,change_gbp,change_pct,url
+new,29d6d87f3418638b,The Nightingale,Fiction,,26.26,,,https://books.toscrape.com/catalogue/the-nightingale_267/index.html
+new,52aa3d79b1cee455,Very Good Lives: The Fringe Benefits of Failure and the Importance of Imagination,Nonfiction,,50.66,,,https://books.toscrape.com/catalogue/very-good-lives-the-fringe-benefits-of-failure-and-the-importance-of-imagination_298/index.html
+new,f72f61ad6a5f12ed,The Immortal Life of Henrietta Lacks,Nonfiction,,40.67,,,https://books.toscrape.com/catalogue/the-immortal-life-of-henrietta-lacks_753/index.html
+removed,demo-removed-1,[DEMO] Discontinued title 1,Default,12.99,,,,https://books.toscrape.com/catalogue/demo-removed-1_0/index.html
+removed,demo-removed-2,[DEMO] Discontinued title 2,Default,12.99,,,,https://books.toscrape.com/catalogue/demo-removed-2_0/index.html
+price_changed,0bfdef63285d3019,Hystopia: A Novel,Fiction,17.57,21.96,4.39,25.0,https://books.toscrape.com/catalogue/hystopia-a-novel_523/index.html
+price_changed,1246e4ffeb5ac4ea,Let's Pretend This Never Happened: A Mostly True Memoir,Nonfiction,49.62,45.11,-4.51,-9.1,https://books.toscrape.com/catalogue/lets-pretend-this-never-happened-a-mostly-true-memoir_185/index.html
+price_changed,6587f46697fc4443,The Hound of the Baskervilles (Sherlock Holmes #5),Classics,11.86,14.82,2.96,25.0,https://books.toscrape.com/catalogue/the-hound-of-the-baskervilles-sherlock-holmes-5_348/index.html
+price_changed,abc0b15f2c907ff0,Bounty (Colorado Mountain #7),Romance,33.53,37.26,3.73,11.1,https://books.toscrape.com/catalogue/bounty-colorado-mountain-7_9/index.html
+price_changed,d33824cb93ecab6f,The Golden Compass (His Dark Materials #1),Fantasy,15.02,18.77,3.75,25.0,https://books.toscrape.com/catalogue/the-golden-compass-his-dark-materials-1_445/index.html

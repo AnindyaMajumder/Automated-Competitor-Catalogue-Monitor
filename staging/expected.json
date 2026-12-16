@@ -76,23 +76,23 @@
 },
 {
   "scope": "category",
-  "name": "Biography",
-  "count": 5
-},
-{
-  "scope": "category",
   "name": "Thriller",
   "count": 11
 },
 {
   "scope": "category",
-  "name": "Christian Fiction",
-  "count": 6
+  "name": "Biography",
+  "count": 5
 },
 {
   "scope": "category",
   "name": "Business",
   "count": 12
+},
+{
+  "scope": "category",
+  "name": "Christian Fiction",
+  "count": 6
 },
 {
   "scope": "category",
@@ -106,23 +106,23 @@
 },
 {
   "scope": "category",
-  "name": "Adult Fiction",
-  "count": 1
-},
-{
-  "scope": "category",
   "name": "Horror",
   "count": 17
 },
 {
   "scope": "category",
-  "name": "Parenting",
+  "name": "Humor",
+  "count": 10
+},
+{
+  "scope": "category",
+  "name": "Adult Fiction",
   "count": 1
 },
 {
   "scope": "category",
-  "name": "Humor",
-  "count": 10
+  "name": "Parenting",
+  "count": 1
 },
 {
   "scope": "category",
@@ -156,13 +156,18 @@
 },
 {
   "scope": "category",
+  "name": "Young Adult",
+  "count": 54
+},
+{
+  "scope": "category",
   "name": "New Adult",
   "count": 6
 },
 {
   "scope": "category",
-  "name": "Young Adult",
-  "count": 54
+  "name": "Fantasy",
+  "count": 48
 },
 {
   "scope": "category",
@@ -173,11 +178,6 @@
   "scope": "category",
   "name": "Sports and Games",
   "count": 5
-},
-{
-  "scope": "category",
-  "name": "Fantasy",
-  "count": 48
 },
 {
   "scope": "category",
