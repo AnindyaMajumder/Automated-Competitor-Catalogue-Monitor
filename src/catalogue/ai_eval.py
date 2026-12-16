@@ -50,7 +50,7 @@ def accuracy(items: list[dict]) -> dict:
 
 
 # Summarise accuracy overall, per confidence band and per model, plus the commonest confusions.
-def summarise(items: list[dict]) -> dict:
+def summarise(items: list[dict], top_confusions: int) -> dict:
     confusions = Counter((i["true"], i["predicted"]) for i in items if not i["correct"])
     return {
         "overall": accuracy(items),
@@ -64,13 +64,15 @@ def summarise(items: list[dict]) -> dict:
         },
         "top_confusions": [
             {"true": true, "predicted": predicted, "count": count}
-            for (true, predicted), count in confusions.most_common(10)
+            for (true, predicted), count in confusions.most_common(top_confusions)
         ],
     }
 
 
 # Classify the gold set blind (only title and description are sent) and score each prediction.
-def run_eval(gold: list[dict], allowed: list[str], client, ai: AIConfig, log_path: Path) -> dict:
+def run_eval(
+    gold: list[dict], allowed: list[str], client, ai: AIConfig, log_path: Path, top_confusions: int
+) -> dict:
     labels, failed = classify(gold, allowed, client, ai, log_path)
     items = [
         {
@@ -92,7 +94,7 @@ def run_eval(gold: list[dict], allowed: list[str], client, ai: AIConfig, log_pat
         "fallback_model": ai.fallback_model,
         "prompt_version": PROMPT_VERSION,
         "gold_upcs": sorted(book["upc"] for book in gold),
-        **summarise(items),
+        **summarise(items, top_confusions),
         "failed": failed,
         "mistakes": [item for item in items if not item["correct"]],
         "items": items,

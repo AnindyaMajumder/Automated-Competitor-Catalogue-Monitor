@@ -35,6 +35,16 @@ def test_ignoring_robots_txt_rejected(tmp_path: Path) -> None:
         load_config(bad)
 
 
+# A thinking level Gemini does not know is rejected at startup, not mid-run.
+def test_unknown_thinking_level_rejected(tmp_path: Path) -> None:
+    data = yaml.safe_load(CONFIG_FILE.read_text())
+    data["ai"]["thinking_level"] = "TURBO"
+    bad = tmp_path / "config.yml"
+    bad.write_text(yaml.safe_dump(data))
+    with pytest.raises(ValidationError):
+        load_config(bad)
+
+
 # An out-of-range crawl rate is rejected.
 def test_excessive_concurrency_rejected(tmp_path: Path) -> None:
     data = yaml.safe_load(CONFIG_FILE.read_text())

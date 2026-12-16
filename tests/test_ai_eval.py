@@ -82,16 +82,14 @@ def test_summarise() -> None:
         item("Fiction", "Contemporary", "Medium", model="m2"),
         item("Travel", "History", "Low", model="m2"),
     ]
-    summary = summarise(items)
+    summary = summarise(items, top_confusions=1)
     assert summary["overall"] == {"n": 4, "correct": 1, "accuracy": 0.25}
     assert summary["by_confidence"]["High"]["accuracy"] == 1.0
     assert summary["by_confidence"]["Medium"] == {"n": 2, "correct": 0, "accuracy": 0.0}
     assert summary["by_model"]["m2"]["n"] == 2
-    assert summary["top_confusions"][0] == {
-        "true": "Fiction",
-        "predicted": "Contemporary",
-        "count": 2,
-    }
+    assert summary["top_confusions"] == [
+        {"true": "Fiction", "predicted": "Contemporary", "count": 2}
+    ]
 
 
 # The review sample honours the band mix, takes all of a short band, and is reproducible.
@@ -151,7 +149,9 @@ def test_run_eval_with_real_gemini(tmp_path: Path) -> None:
         clean_row("g2", "The Joy of Cooking", "Food and Drink", "Thousands of classic recipes."),
     ]
     allowed = ["Food and Drink", "Mystery", "Poetry", "Travel"]
-    results = run_eval(gold, allowed, make_client(AI), AI, tmp_path / "log.jsonl")
+    results = run_eval(
+        gold, allowed, make_client(AI), AI, tmp_path / "log.jsonl", top_confusions=10
+    )
     assert results["overall"] == {"n": 2, "correct": 2, "accuracy": 1.0}
     assert results["mistakes"] == [] and results["failed"] == []
     assert results["gold_upcs"] == ["g1", "g2"]

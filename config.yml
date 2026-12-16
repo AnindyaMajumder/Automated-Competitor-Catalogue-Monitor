@@ -15,10 +15,21 @@ crawl:
 ai:
   model: gemini-3.8-flash               # primary model (any Gemini model id your key can use)
   fallback_model: gemini-3.5-flash-lite # used for the rest of a run once the primary is overloaded
+  # Generation settings (null = the model's default). Re-run `catalogue eval` after changing any.
   temperature: 0                        # deterministic labels
+  seed: 42                              # best-effort identical answers for identical requests
+  top_p: null                           # nucleus sampling cut-off, 0-1 (little effect at temperature 0)
+  top_k: null                           # sample only from the k likeliest tokens (little effect at temperature 0)
+  max_output_tokens: null               # cap on answer length per request
+  thinking_level: null                  # MINIMAL | LOW | MEDIUM | HIGH | XHIGH: speed vs accuracy;
+                                        # must suit BOTH models (gemini-3.8-flash rejects MINIMAL)
+  # Request pacing and retries.
   batch_size: 20                        # books per request
   requests_per_minute: 10               # pacing to stay inside the free tier
-  max_retries: 5                        # retries on rate limits / server errors / timeouts (exponential backoff)
+  max_retries: 5                        # retries on rate limits / server errors / timeouts
+  backoff_base_seconds: 5               # first wait before a retry; doubles each attempt
+  backoff_max_seconds: 60               # longest single wait between retries
+  retry_rounds: 1                       # extra passes for books the model skipped or answered badly
   request_timeout_seconds: 120          # free-tier queueing can exceed 80s; give up after this
   description_chars: 1000               # description text sent per book
   vague_categories: ["Default", "Add a comment"]
@@ -27,6 +38,7 @@ eval:
   gold_size: 100                        # books with known categories, classified blind to measure accuracy
   seed: 42                              # fixed seed so the gold set and review sample are reproducible
   min_accuracy: 0.55                    # quality gate: baseline 64% (n=100) minus ~2 standard errors
+  top_confusions: 10                    # commonest mistakes listed in the eval results
   review_sample:                        # manual-review books per confidence band (all taken if a band is short)
     High: 5
     Medium: 5

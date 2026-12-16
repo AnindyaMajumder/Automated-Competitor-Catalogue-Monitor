@@ -58,7 +58,7 @@ Each decision states the choice and the reason for it.
 | **Google Gemini** (free tier) via the official `google-genai` SDK | Free, callable from code, so the step is repeatable every week. |
 | Closed list of categories, enforced by a JSON schema | The model can only answer with one of the site's 48 real categories, so it cannot invent labels. |
 | Confidence as High / Medium / Low with a one-line reason | Percentages self-reported by a language model look precise but are poorly calibrated; three bands are easier to act on. The reason makes every label checkable. |
-| Batches of 20, temperature 0, paced to the free-tier limit | Fewer requests, repeatable answers, and the run stays within free-tier limits. |
+| Batches of 20, temperature 0 and a fixed seed, paced to the free-tier limit | Fewer requests, repeatable answers, and the run stays within free-tier limits. Sampling, thinking level, backoff and retry rounds are tunable in `config.yml`. |
 | Primary model `gemini-3.8-flash`, fallback `gemini-3.5-flash-lite` | On overload the run switches to the fallback for the rest of the run. Every label records which model produced it. |
 | Labels cached by UPC (`staging/ai/ai_cache.json`) | Weekly runs only label new books: stable results, minimal API use. Labels are redone automatically when the prompt or model changes. |
 | Original category kept; AI columns added | Nothing is overwritten. `category_final` = AI category for vague books, the original otherwise. |

@@ -30,9 +30,17 @@ class AIConfig(StrictModel):
     model: str = Field(min_length=1)
     fallback_model: str | None = None
     temperature: float = Field(ge=0, le=2)
+    seed: int | None
+    top_p: float | None = Field(gt=0, le=1)
+    top_k: int | None = Field(ge=1)
+    max_output_tokens: int | None = Field(ge=1)
+    thinking_level: Literal["MINIMAL", "LOW", "MEDIUM", "HIGH", "XHIGH"] | None
     batch_size: int = Field(ge=1, le=50)
     requests_per_minute: float = Field(gt=0)
     max_retries: int = Field(ge=0)
+    backoff_base_seconds: float = Field(gt=0)
+    backoff_max_seconds: float = Field(gt=0)
+    retry_rounds: int = Field(ge=0)
     request_timeout_seconds: float = Field(gt=0)
     description_chars: int = Field(ge=100)
     vague_categories: list[str] = Field(min_length=1)
@@ -42,6 +50,7 @@ class EvalConfig(StrictModel):
     gold_size: int = Field(ge=1)
     seed: int
     min_accuracy: float = Field(ge=0, le=1)
+    top_confusions: int = Field(ge=1)
     review_sample: dict[Literal["High", "Medium", "Low"], int]
 
 

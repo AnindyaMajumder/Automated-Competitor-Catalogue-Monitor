@@ -112,7 +112,10 @@ def eval_stage(config: Config) -> bool:
         except RuntimeError as error:
             print(f"eval: {error}")
             return False
-        results, source = run_eval(gold, allowed, client, ai, paths.prompt_log), "new run"
+        results, source = (
+            run_eval(gold, allowed, client, ai, paths.prompt_log, config.eval.top_confusions),
+            "new run",
+        )
         save_json(results, paths.eval_results)
     overall = results["overall"]
     passed = overall["accuracy"] is not None and overall["accuracy"] >= config.eval.min_accuracy

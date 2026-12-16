@@ -132,6 +132,27 @@ def test_classify_with_real_gemini(tmp_path: Path) -> None:
     assert len([r for r in log_records(log) if "response" in r]) == 2
 
 
+# Every generation setting from config.yml is accepted by real Gemini on both models.
+@pytest.mark.gemini
+@pytest.mark.parametrize("model", [AI.model, AI.fallback_model])
+def test_generation_settings_accepted_by_real_gemini(tmp_path: Path, model: str) -> None:
+    ai = AI.model_copy(
+        update={
+            "model": model,
+            "fallback_model": None,
+            "seed": 7,
+            "top_p": 0.9,
+            "top_k": 20,
+            "max_output_tokens": 2048,
+            "thinking_level": "LOW",
+        }
+    )
+    labels, failed = classify(REAL_BOOKS[:1], REAL_ALLOWED, make_client(ai), ai, tmp_path / "l")
+    assert failed == []
+    assert labels["p1"]["ai_category"] == "Poetry"
+    assert labels["p1"]["model"] == model
+
+
 # Real Gemini rejects a bad API key, and the error surfaces at once without retries.
 @pytest.mark.gemini
 def test_invalid_key_raises_without_retry(tmp_path: Path, monkeypatch) -> None:

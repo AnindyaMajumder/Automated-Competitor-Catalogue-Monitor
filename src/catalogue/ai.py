@@ -91,6 +91,13 @@ def call_model(
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM_PROMPT,
         temperature=ai.temperature,
+        seed=ai.seed,
+        top_p=ai.top_p,
+        top_k=ai.top_k,
+        max_output_tokens=ai.max_output_tokens,
+        thinking_config=types.ThinkingConfig(thinking_level=ai.thinking_level)
+        if ai.thinking_level
+        else None,
         response_mime_type="application/json",
         response_json_schema=schema,
     )
@@ -114,7 +121,7 @@ def call_model(
             if overloaded and ai.fallback_model and model != ai.fallback_model:
                 model = ai.fallback_model
             else:
-                sleep(min(5 * 2**attempt, 60))
+                sleep(min(ai.backoff_base_seconds * 2**attempt, ai.backoff_max_seconds))
             continue
         log_call(log_path, {**record, "response": response.text})
         try:
@@ -160,7 +167,7 @@ def classify(
     pending = list(books)
     model = ai.model  # becomes the fallback for the rest of the run once the primary is overloaded
     calls = 0
-    for _ in range(2):  # the second round retries books the model skipped or answered badly
+    for _ in range(1 + ai.retry_rounds):  # later rounds retry books skipped or answered badly
         batches = [pending[i : i + ai.batch_size] for i in range(0, len(pending), ai.batch_size)]
         for batch in progress_bar("classify", len(batches)).iter(batches):
             if calls:
