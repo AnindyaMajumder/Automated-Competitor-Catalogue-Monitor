@@ -67,7 +67,7 @@ staging/                 pipeline internals
   books.jsonl, expected.json, catalogue.csv, validation_report.json   stage handoff files
   ai/                    AI label cache, accuracy results, review sheet
   demo_changes.csv       change report of the edited-copy demo (created by `demo`)
-.github/workflows/       ci.yml (tests on every push), scheduled-run.yml (Mondays by default)
+.github/workflows/       ci.yml (tests on every push), scheduled-run.yml (every 7 days by default)
 ```
 
 `staging/` holds the files each stage hands to the next (`books.jsonl` and `expected.json` from the
@@ -109,7 +109,7 @@ uv run pytest -m live             # check the live site still parses
 
 ## Weekly automation
 
-- **When:** every Monday 06:00 UTC (the cron line in `scheduled-run.yml`; change it there), or on demand: GitHub → *Actions* → *Scheduled catalogue run* → *Run workflow*.
+- **When:** every 7 days, at 06:00 UTC (the cron line in `scheduled-run.yml`; change it there), or on demand: GitHub → *Actions* → *Scheduled catalogue run* → *Run workflow*.
 - **Where to read results:** open the latest run of *Scheduled catalogue run*. The page shows the week's counts, the completeness checks and a table of all changes, with a link to the full dataset.
 - **If it fails:** GitHub emails the repository owner. Nothing is committed from a failed run.
 
