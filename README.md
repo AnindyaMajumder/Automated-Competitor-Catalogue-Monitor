@@ -18,7 +18,7 @@ products   data complete   vague categories   with last week + dated CSVs
 | Products collected | 1,000 of 1,000 (site total), all 50 category counts match the site |
 | Crawl | 1,100 requests, 0 errors, capped at 10 requests/second (~2 min) |
 | Products in vague categories | 219 (152 "Default", 67 "Add a comment"), all 219 given an AI category |
-| AI accuracy, strict test | 64% exact match on 100 books with known categories (gate: 55%) |
+| AI accuracy, strict test | 60% exact match on 100 books with known categories (gate: 55%) |
 | AI accuracy, review of 11 labels | 10 of 11 correct (90.9%) |
 | Change detection demo | exactly 3 new, 2 removed, 5 price changes flagged on an edited copy |
 | Tests | 110 (100 offline, 9 call the real Gemini API, 1 checks the live site) |
@@ -44,7 +44,7 @@ products   data complete   vague categories   with last week + dated CSVs
 | Quality | **uv** lock file, **pytest**, **ruff**; `config.yml` validated at start-up | Same versions locally and in CI; a mistyped setting fails instead of being ignored. |
 | Quality | AI tests call the real Gemini API | Proves the real model accepts the schema. |
 
-**AI accuracy.** On 100 books with known categories (hidden from the model), 64% match the site exactly;
+**AI accuracy.** On 100 books with known categories (hidden from the model), 60% match the site exactly;
 `catalogue eval` fails below 55%. This is a lower bound, since the site's categories overlap and some are
 wrong. In a rubric review of 11 labels, 10 were correct; the one error was the only Low-confidence label.
 
@@ -66,7 +66,7 @@ data/                    deliverables
 staging/                 pipeline internals
   books.jsonl, expected.json, catalogue.csv, validation_report.json   stage handoff files
   ai/                    AI label cache, accuracy results, review sheet
-  demo_changes.csv       change report of the edited-copy demo
+  demo_changes.csv       change report of the edited-copy demo (created by `demo`)
 .github/workflows/       ci.yml (tests on every push), scheduled-run.yml (Mondays by default)
 ```
 
@@ -140,7 +140,7 @@ uv run pytest -m live             # check the live site still parses
 | `change_type` | `new`, `removed` or `price_changed` |
 | `old_price`, `new_price` | GBP; empty where not applicable |
 | `change_gbp`, `change_pct` | Price difference in GBP and percent (price changes only) |
-| other columns | As in the snapshot |
+| `upc`, `title`, `category_final`, `url` | As in the snapshot |
 
 ## AI use
 

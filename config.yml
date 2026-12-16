@@ -37,7 +37,7 @@ ai:
 eval:
   gold_size: 100                        # books with known categories, classified blind to measure accuracy
   seed: 42                              # fixed seed so the gold set and review sample are reproducible
-  min_accuracy: 0.55                    # quality gate: baseline 64% (n=100) minus ~2 standard errors
+  min_accuracy: 0.55                    # quality gate: first baseline 64% (n=100) minus ~2 standard errors; latest eval 60%
   top_confusions: 10                    # commonest mistakes listed in the eval results
   review_sample:                        # manual-review books per confidence band (all taken if a band is short)
     High: 5
