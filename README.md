@@ -25,70 +25,28 @@ products   data complete   vague categories   with last week + dated CSVs
 
 ## Engineering decisions
 
-Each decision states the choice and the reason for it.
+| Stage | Decision | Reason |
+|---|---|---|
+| Extract | **Scrapy**; visit all 1,000 product pages via the 50 listing pages | Built-in politeness (rate limits, retries, robots.txt). Stock, description and UPC exist only on product pages. |
+| Extract | Max 10 requests/s (8 parallel, 0.1 s minimum gap) | Without the gap, GitHub's runners reached ~70 requests/s. |
+| Extract | **UPC** as the product key | The site's stable ID; titles and URLs can change. |
+| Validate | Strict **pydantic** model, prices as exact decimals | One definition checks every row; unexpected data fails loudly; no false price changes from float rounding. |
+| Validate | Missing description → empty, row kept; missing UPC, title or price → rejected | 2 real books have no description; a row without identity or price is unusable. |
+| Validate | Completeness proven, else the run stops | Row count = site total, all 50 category counts match, 0 rejects, 0 conflicting duplicates. Counts are read separately from the crawl path, so a missed page cannot hide. |
+| AI | **Gemini** free tier; answers limited to the site's 48 categories by a JSON schema | $0 and repeatable; the model cannot invent labels. |
+| AI | Confidence High / Medium / Low plus a one-line reason | Self-reported percentages are poorly calibrated; the reason makes each label checkable. |
+| AI | Temperature 0, fixed seed; fallback model when the primary is overloaded | Repeatable answers; the free tier is often congested. |
+| AI | Labels cached by UPC; original category kept, AI columns added | Weekly runs label only new books (relabelled if the prompt or model changes); nothing is overwritten. |
+| Automate | **GitHub Actions**, weekly cron | Runs on GitHub's servers for free, no laptop needed. |
+| Automate | Dated snapshot and change CSV per run, compared by UPC | The folder is the history. |
+| Automate | Live-site parse check before each run | A layout change stops the run before wrong data is written. |
+| Automate | Actions pinned to commit hashes | A changed third-party action cannot touch the API key. |
+| Quality | **uv** lock file, **pytest**, **ruff**; `config.yml` validated at start-up | Same versions locally and in CI; a mistyped setting fails instead of being ignored. |
+| Quality | AI tests call the real Gemini API | Proves the real model accepts the schema. |
 
-### Extract
-
-| Decision | Reason |
-|---|---|
-| **Scrapy** crawler | Built-in politeness controls (concurrency, delay, AutoThrottle, retries, robots.txt) and feed export, instead of hand-written request loops. |
-| Visit every product page (1,000) plus the 50 listing pages | Stock quantity, description, category and UPC exist only on the product page. |
-| **UPC** as the product key | The site's own unique ID. Titles and URLs can change; the UPC does not, so week-to-week matching stays correct. |
-| Crawl path independent of the completeness check | Books are found through the 50 catalogue pages; expected counts are read separately from each category page. A missed page cannot hide itself. |
-| Rate cap: 8 parallel requests, minimum 0.1 s gap | The gap caps the crawl at 10 requests/second on any network. Without it, GitHub's fast network reached ~70 requests/second, which is not a reasonable rate. |
-| Raw output saved unchanged (`staging/books.jsonl`) | Cleaning rules can be fixed and re-run without crawling again; git history keeps every week's crawl. |
-
-### Clean and validate
-
-| Decision | Reason |
-|---|---|
-| **pydantic** model, strict mode | Every row is converted and checked by one definition. Unknown fields or unexpected text fail loudly instead of becoming wrong data. |
-| Price stored as an exact decimal | `51.77` is stored exactly, so price-change detection never fires on floating-point noise. |
-| Rating stored as 1–5, stock as a whole number | "Three" becomes 3; "In stock (22 available)" becomes 22. |
-| Missing description → empty, row kept | 2 books have no description. They are real products, so they stay, and the gap is counted in the report. |
-| Missing UPC, title or price → row rejected and reported | A row without identity or price is unusable. Rejections fail the completeness check. |
-| Duplicates collapsed by UPC | Copies with conflicting data are flagged instead of silently merged. |
-| Descriptions de-duplicated and normalised | The site prints a ~375-character preview before over 900 of the 998 descriptions, plus hidden characters. Both are removed. |
-| Completeness proven by 4 checks | Row count = site total; every category count = the site's stated count; 0 rejected rows; 0 conflicting duplicates. Any failure stops the run. |
-
-### Apply AI
-
-| Decision | Reason |
-|---|---|
-| **Google Gemini** (free tier) via the official `google-genai` SDK | Free, callable from code, so the step is repeatable every week. |
-| Closed list of categories, enforced by a JSON schema | The model can only answer with one of the site's 48 real categories, so it cannot invent labels. |
-| Confidence as High / Medium / Low with a one-line reason | Percentages self-reported by a language model look precise but are poorly calibrated; three bands are easier to act on. The reason makes every label checkable. |
-| Batches of 20, temperature 0 and a fixed seed, paced to the free-tier limit | Fewer requests, repeatable answers, and the run stays within free-tier limits. Sampling, thinking level, backoff and retry rounds are tunable in `config.yml`. |
-| Primary model `gemini-3.8-flash`, fallback `gemini-3.5-flash-lite` | On overload the run switches to the fallback for the rest of the run. Every label records which model produced it. |
-| Labels cached by UPC (`staging/ai/ai_cache.json`) | Weekly runs only label new books: stable results, minimal API use. Labels are redone automatically when the prompt or model changes. |
-| Original category kept; AI columns added | Nothing is overwritten. `category_final` = AI category for vague books, the original otherwise. |
-
-**How accuracy is measured**
-
-1. **Strict test (gold set):** 100 books whose real category is known are classified with the category hidden. 64% match the site's label exactly. This is a lower bound: the site's categories overlap ("Historical" vs "Historical Fiction", "History" vs "Biography"), and several site labels are themselves wrong. `catalogue eval` fails below 55%; run it after any prompt or model change.
-2. **Review of 11 labels:** a sample across confidence levels (5 High, 5 Medium, 1 Low) checked against a written rubric, manually: 10 of 11 correct. The one error was the only Low-confidence label, which shows the confidence levels carry real signal.
-
-### Automate
-
-| Decision | Reason |
-|---|---|
-| **GitHub Actions**, private repository | Runs every Monday 06:00 UTC on GitHub's servers, independent of any laptop or operating system. Free within the plan's limits. |
-| Weekly snapshot saved as a dated CSV | `data/snapshots/YYYY-MM-DD.csv` is the full dataset for that week; the folder is the history. |
-| Changes compared by UPC with exact prices | New = only this week; removed = only last week; price change = same UPC, different price. |
-| Change demo on an edited **copy** | The site never changes, so a seeded script deletes 3 rows, adds 2 marked fake rows and changes 5 prices in a copy. The run must report exactly 3/2/5. |
-| Report on the GitHub run page | Each run shows the week's counts, completeness checks and a table of every change. |
-| Site-drift check before each run | One live page must still parse; otherwise the run stops before producing wrong data. |
-| Actions pinned to exact commit hashes | A changed or compromised third-party action cannot alter what runs with the API key. |
-
-### Quality and maintenance
-
-| Decision | Reason |
-|---|---|
-| **uv** with a lock file | Identical package versions locally and in CI. |
-| All settings in `config.yml`, validated at start-up | One place to tune; a mistyped key stops the program instead of being ignored. |
-| Secrets only in environment / `.env` (git-ignored) / GitHub secret | The API key never enters the code or history. |
-| **pytest**, **ruff** | Every stage is tested; style and lint are enforced in CI. |
-| AI tests call the real Gemini API | Tests prove the real model accepts the schema and returns valid labels. |
+**AI accuracy.** On 100 books with known categories (hidden from the model), 64% match the site exactly;
+`catalogue eval` fails below 55%. This is a lower bound, since the site's categories overlap and some are
+wrong. In a rubric review of 11 labels, 10 were correct; the one error was the only Low-confidence label.
 
 ## Where things are
 
@@ -183,6 +141,10 @@ uv run pytest -m live             # check the live site still parses
 | `old_price`, `new_price` | GBP; empty where not applicable |
 | `change_gbp`, `change_pct` | Price difference in GBP and percent (price changes only) |
 | other columns | As in the snapshot |
+
+## AI use
+
+Code written with AI assistance in Antigravity (free tier). Categories are labelled by Gemini through a free Google AI Studio API key.
 
 ## Limitations
 
