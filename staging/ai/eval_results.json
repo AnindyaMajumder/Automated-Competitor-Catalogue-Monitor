@@ -1,0 +1,1594 @@
+{
+  "evaluated_at": "2026-12-16T17:57:10.529056+00:00",
+  "model": "gemini-3.8-flash",
+  "fallback_model": "gemini-3.5-flash-lite",
+  "prompt_version": "3da10e5f",
+  "gold_upcs": [
+    "047dfa57ba0bf638",
+    "08db62f24627e71f",
+    "08decd9664e5d56e",
+    "0c11e2d068768dbb",
+    "0cf57cb49272fd37",
+    "0e095ed785af7e43",
+    "0e4e2d31c2fb3aad",
+    "0e92ccf1bd39e68f",
+    "190fbebbf798c31a",
+    "1a5044d233936b1a",
+    "1b8187fa4bf6ab05",
+    "1bba4b1ba23ed2d6",
+    "1d6443ffba9dfd80",
+    "2798974abc8a58a8",
+    "28921443f052bea6",
+    "2b5054a4192e9b06",
+    "2ba5ccc84d35006c",
+    "366a236aa1ea6f07",
+    "39861fc1c0845d15",
+    "3c456328b04a8ee8",
+    "3ecb690d1542c568",
+    "3eec766dda26fa64",
+    "3f25a2fedae191cc",
+    "3fb15ace50d6142b",
+    "3fb69f34e178d494",
+    "4242cc3d0437db12",
+    "43c6a960757cf559",
+    "44a10f1ac8ce822e",
+    "460089f796fb3f82",
+    "46cb43c2ab133ccc",
+    "4807043b8218e9ce",
+    "4aa03792b50f0b22",
+    "4b8fa561a1e52d1c",
+    "4b9d9cfe0f435788",
+    "4e812d32d64e2431",
+    "513271dadc1322ae",
+    "53a3d11bb568cc8b",
+    "57f85720e54d6442",
+    "588ba85ff11a3263",
+    "5b43cae640f2338a",
+    "5b546a46a86a9d8c",
+    "5c10b64db3e4f228",
+    "5d22e2a46604b6e7",
+    "61569d12d4ae7161",
+    "63343e287971bb0c",
+    "63ee5bc46066a8a8",
+    "657fe5ead67a7767",
+    "6f78a0d744c35456",
+    "7093cf549cd2e7de",
+    "742702d662a71410",
+    "784bc2279baa878d",
+    "7d6d2a6c0276f81b",
+    "7ea31f38675b91c1",
+    "813cff2aefa5d1f0",
+    "825d6c44da3ca5a6",
+    "88c21fcd38e2486e",
+    "88ec621893e595d0",
+    "8976d9161c027142",
+    "8ceb5c6aed2c5f8b",
+    "8dde2ff3f6fcc0a3",
+    "8ecf0356a3878811",
+    "9194ae88379dbf1a",
+    "923831a05c9f91f7",
+    "93379e3a2072a01b",
+    "94bb629a3f6dd00b",
+    "96aa539bfd4c07e2",
+    "a18a4f574854aced",
+    "a2308a936e898d48",
+    "a278db6b2b09cf9f",
+    "a2b4b685dfa94733",
+    "a322361a37a78d3d",
+    "a57b1dcbd6849222",
+    "a94350ee74deaa07",
+    "a9aa3ed5b316470b",
+    "aa35446aab16017f",
+    "aadee1c326d286e3",
+    "abeafe151a587d3b",
+    "acddfeab2a407640",
+    "aead11697d14ea36",
+    "b96fc7a0ea7d4b45",
+    "bb8245f52c7cce8f",
+    "be3db344a845580b",
+    "bf5de316a5e9a4ab",
+    "c99761a700ade23f",
+    "ca71e72655bece85",
+    "dab5e75d1339706a",
+    "dd5bfa6cc2c0ecc3",
+    "e46a164cf310fd7d",
+    "e4ac92d89b946781",
+    "e564c3f1a93ccf2e",
+    "e7e87087b1a44711",
+    "eb7459e0c570251d",
+    "ed813a848580ba50",
+    "ef49db2aaa9bb547",
+    "f3a0b8c835129558",
+    "f3c70d296ec796c4",
+    "f3c76b53b239f511",
+    "f435aa99d864077d",
+    "f701fae56b645ef7",
+    "fe44cc816576c652"
+  ],
+  "overall": {
+    "n": 100,
+    "correct": 60,
+    "accuracy": 0.6
+  },
+  "by_confidence": {
+    "High": {
+      "n": 86,
+      "correct": 54,
+      "accuracy": 0.628
+    },
+    "Medium": {
+      "n": 14,
+      "correct": 6,
+      "accuracy": 0.429
+    },
+    "Low": {
+      "n": 0,
+      "correct": 0,
+      "accuracy": null
+    }
+  },
+  "by_model": {
+    "gemini-3.5-flash-lite": {
+      "n": 100,
+      "correct": 60,
+      "accuracy": 0.6
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Fantasy",
+      "predicted": "Paranormal",
+      "count": 2
+    },
+    {
+      "true": "Historical",
+      "predicted": "Historical Fiction",
+      "count": 2
+    },
+    {
+      "true": "History",
+      "predicted": "Biography",
+      "count": 2
+    },
+    {
+      "true": "New Adult",
+      "predicted": "Romance",
+      "count": 2
+    },
+    {
+      "true": "Academic",
+      "predicted": "Young Adult",
+      "count": 1
+    },
+    {
+      "true": "Adult Fiction",
+      "predicted": "Erotica",
+      "count": 1
+    },
+    {
+      "true": "Contemporary",
+      "predicted": "Young Adult",
+      "count": 1
+    },
+    {
+      "true": "Crime",
+      "predicted": "Nonfiction",
+      "count": 1
+    },
+    {
+      "true": "Erotica",
+      "predicted": "New Adult",
+      "count": 1
+    },
+    {
+      "true": "Fiction",
+      "predicted": "Novels",
+      "count": 1
+    }
+  ],
+  "failed": [],
+  "mistakes": [
+    {
+      "upc": "7093cf549cd2e7de",
+      "title": "Logan Kade (Fallen Crest High #5.5)",
+      "true": "Academic",
+      "predicted": "Young Adult",
+      "confidence": "High",
+      "reason": "Title indicates a high school series and the description fits YA romance/drama.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "ed813a848580ba50",
+      "title": "Fifty Shades Freed (Fifty Shades #3)",
+      "true": "Adult Fiction",
+      "predicted": "Erotica",
+      "confidence": "High",
+      "reason": "Description mentions sensual affair, erotic tastes, and adult themes.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "3ecb690d1542c568",
+      "title": "When We Collided",
+      "true": "Contemporary",
+      "predicted": "Young Adult",
+      "confidence": "High",
+      "reason": "Protagonists are seventeen and the story is about a summer romance.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "abeafe151a587d3b",
+      "title": "The Long Shadow of Small Ghosts: Murder and Memory in an American City",
+      "true": "Crime",
+      "predicted": "Nonfiction",
+      "confidence": "High",
+      "reason": "Investigative journalism covering a real murder case in Brownsville, Texas.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "88c21fcd38e2486e",
+      "title": "Dark Notes",
+      "true": "Erotica",
+      "predicted": "New Adult",
+      "confidence": "Medium",
+      "reason": "Involves a high school student and an older teacher in an intense relationship.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "7ea31f38675b91c1",
+      "title": "One Second (Seven #7)",
+      "true": "Fantasy",
+      "predicted": "Paranormal",
+      "confidence": "High",
+      "reason": "Description explicitly mentions shifters, packs, and rogue battles.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "f3c76b53b239f511",
+      "title": "The Course of Love",
+      "true": "Fiction",
+      "predicted": "Novels",
+      "confidence": "High",
+      "reason": "Described as a novel tracking the arc of a romantic partnership and philosophy.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "eb7459e0c570251d",
+      "title": "The Girl You Left Behind (The Girl You Left Behind #1)",
+      "true": "Historical",
+      "predicted": "Historical Fiction",
+      "confidence": "High",
+      "reason": "Set in 1916 France involving a portrait and historical turmoil.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "f3c70d296ec796c4",
+      "title": "Catherine the Great: Portrait of a Woman",
+      "true": "History",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "The title and description tell the historical life story of Catherine the Great.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "6f78a0d744c35456",
+      "title": "Security",
+      "true": "Horror",
+      "predicted": "Thriller",
+      "confidence": "High",
+      "reason": "The description highlights suspense, terror, and a shocking thriller plot at a hotel.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "2ba5ccc84d35006c",
+      "title": "Orchestra of Exiles: The Story of Bronislaw Huberman, the Israel Philharmonic, and the One Thousand Jews He Saved from Nazi Horrors",
+      "true": "Music",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "The description explicitly introduces it as the biography of Bronislaw Huberman.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "08db62f24627e71f",
+      "title": "The Matchmaker's Playbook (Wingmen Inc. #1)",
+      "true": "New Adult",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "Involves a dating service, a makeover, and a matchmaker falling for his client.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "923831a05c9f91f7",
+      "title": "The Bad-Ass Librarians of Timbuktu: And Their Race to Save the World’s Most Precious Manuscripts",
+      "true": "Nonfiction",
+      "predicted": "History",
+      "confidence": "High",
+      "reason": "Recounts the true historical rescue of ancient manuscripts from Al Qaeda in Timbuktu.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "0e095ed785af7e43",
+      "title": "Suzie Snowflake: One beautiful flake (a self-esteem story)",
+      "true": "Novels",
+      "predicted": "Childrens",
+      "confidence": "High",
+      "reason": "A beautifully illustrated self-esteem story written for children.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "e7e87087b1a44711",
+      "title": "Vampire Knight, Vol. 1 (Vampire Knight #1)",
+      "true": "Paranormal",
+      "predicted": "Young Adult",
+      "confidence": "Medium",
+      "reason": "Features academy students, a young protagonist, and supernatural elements typical of YA.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "0cf57cb49272fd37",
+      "title": "Kierkegaard: A Christian Missionary to Christians",
+      "true": "Philosophy",
+      "predicted": "Christian",
+      "confidence": "High",
+      "reason": "Focuses on Soren Kierkegaard's mission to reintroduce Christian faith to Christians.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "46cb43c2ab133ccc",
+      "title": "An Unquiet Mind: A Memoir of Moods and Madness",
+      "true": "Psychology",
+      "predicted": "Autobiography",
+      "confidence": "High",
+      "reason": "A memoir by Kay Redfield Jamison about her personal experience with bipolar illness.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "1bba4b1ba23ed2d6",
+      "title": "The Grownup",
+      "true": "Short Stories",
+      "predicted": "Horror",
+      "confidence": "High",
+      "reason": "Description mentions eerie Victorian home, ghosts, and a chilling battle against evil.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "7d6d2a6c0276f81b",
+      "title": "The Activist's Tao Te Ching: Ancient Advice for a Modern Revolution",
+      "true": "Spirituality",
+      "predicted": "Philosophy",
+      "confidence": "High",
+      "reason": "Title and description discuss the Tao Te Ching and ancient wisdom applied to modern activism.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "813cff2aefa5d1f0",
+      "title": "The Undomestic Goddess",
+      "true": "Womens Fiction",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "Description follows a workaholic lawyer who finds a new job and finds love.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "61569d12d4ae7161",
+      "title": "If I Run (If I Run #1)",
+      "true": "Christian Fiction",
+      "predicted": "Suspense",
+      "confidence": "High",
+      "reason": "Description mentions fleeing police, a murder crime scene, and a race against time.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "a278db6b2b09cf9f",
+      "title": "Someone Like You (The Harrisons #2)",
+      "true": "Contemporary",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "Description features a sports star and a co-coach navigating a romance.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "5d22e2a46604b6e7",
+      "title": "Ash",
+      "true": "Fantasy",
+      "predicted": "Young Adult",
+      "confidence": "Medium",
+      "reason": "Description is a YA fantasy retelling of Cinderella focusing on a young woman's choices.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "94bb629a3f6dd00b",
+      "title": "Digital Fortress",
+      "true": "Fiction",
+      "predicted": "Thriller",
+      "confidence": "High",
+      "reason": "Description mentions the NSA, code-breaking, and a race to save the agency.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "39861fc1c0845d15",
+      "title": "All the Light We Cannot See",
+      "true": "Historical",
+      "predicted": "Historical Fiction",
+      "confidence": "High",
+      "reason": "Set in World War II with characters whose paths collide in occupied France.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "dd5bfa6cc2c0ecc3",
+      "title": "Zealot: The Life and Times of Jesus of Nazareth",
+      "true": "History",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "Described as a meticulously researched biography about Jesus of Nazareth.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "e564c3f1a93ccf2e",
+      "title": "Forever Rockers (The Rocker #12)",
+      "true": "Music",
+      "predicted": "Romance",
+      "confidence": "Medium",
+      "reason": "Focuses on relationship struggles and happily ever after for the characters.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "588ba85ff11a3263",
+      "title": "Extreme Prey (Lucas Davenport #26)",
+      "true": "Mystery",
+      "predicted": "Thriller",
+      "confidence": "High",
+      "reason": "Described as an extraordinary thriller featuring Lucas Davenport.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "acddfeab2a407640",
+      "title": "Without Borders (Wanderlove #1)",
+      "true": "New Adult",
+      "predicted": "Romance",
+      "confidence": "Medium",
+      "reason": "Involves volunteering abroad and rekindling a romance with a best friend's older brother.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "44a10f1ac8ce822e",
+      "title": "Whole Lotta Creativity Going On: 60 Fun and Unusual Exercises to Awaken and Strengthen Your Creativity",
+      "true": "Nonfiction",
+      "predicted": "Self Help",
+      "confidence": "Medium",
+      "reason": "Provides exercises and activities to awaken and strengthen personal creativity.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "ca71e72655bece85",
+      "title": "Something More Than This",
+      "true": "Romance",
+      "predicted": "Contemporary",
+      "confidence": "Medium",
+      "reason": "Focuses on career, mentors, and choosing between two romantic interests.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "0c11e2d068768dbb",
+      "title": "Diary of a Citizen Scientist: Chasing Tiger Beetles and Other New Ways of Engaging the World",
+      "true": "Science",
+      "predicted": "Nonfiction",
+      "confidence": "High",
+      "reason": "Explores the exploding world of citizen science and nature writing.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "513271dadc1322ae",
+      "title": "Chasing Heaven: What Dying Taught Me About Living",
+      "true": "Spirituality",
+      "predicted": "Christian",
+      "confidence": "High",
+      "reason": "The description discusses visiting heaven, faith, and God.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "8dde2ff3f6fcc0a3",
+      "title": "Killing Floor (Jack Reacher #1)",
+      "true": "Thriller",
+      "predicted": "Crime",
+      "confidence": "High",
+      "reason": "The description features an ex-military policeman arrested for murder.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "a2b4b685dfa94733",
+      "title": "Bridget Jones's Diary (Bridget Jones #1)",
+      "true": "Womens Fiction",
+      "predicted": "Adult Fiction",
+      "confidence": "High",
+      "reason": "Bridget Jones's Diary is a well-known contemporary adult fiction novel.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "a322361a37a78d3d",
+      "title": "Blue Like Jazz: Nonreligious Thoughts on Christian Spirituality",
+      "true": "Christian",
+      "predicted": "Religion",
+      "confidence": "High",
+      "reason": "The description explores Christian spirituality and faith.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "a57b1dcbd6849222",
+      "title": "Close to You",
+      "true": "Christian Fiction",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "The description states two people are thrown together and fall in love.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "be3db344a845580b",
+      "title": "We Are All Completely Beside Ourselves",
+      "true": "Contemporary",
+      "predicted": "Fiction",
+      "confidence": "High",
+      "reason": "The text describes a fictional family narrative.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "dab5e75d1339706a",
+      "title": "Vampire Girl (Vampire Girl #1)",
+      "true": "Fantasy",
+      "predicted": "Paranormal",
+      "confidence": "High",
+      "reason": "The description involves vampires, demons, and monsters.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "fe44cc816576c652",
+      "title": "Still Life with Bread Crumbs",
+      "true": "Fiction",
+      "predicted": "Womens Fiction",
+      "confidence": "Medium",
+      "reason": "The story centers on a woman's mid-life journey and unexpected love.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    }
+  ],
+  "items": [
+    {
+      "upc": "7093cf549cd2e7de",
+      "title": "Logan Kade (Fallen Crest High #5.5)",
+      "true": "Academic",
+      "predicted": "Young Adult",
+      "confidence": "High",
+      "reason": "Title indicates a high school series and the description fits YA romance/drama.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "ed813a848580ba50",
+      "title": "Fifty Shades Freed (Fifty Shades #3)",
+      "true": "Adult Fiction",
+      "predicted": "Erotica",
+      "confidence": "High",
+      "reason": "Description mentions sensual affair, erotic tastes, and adult themes.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "4b8fa561a1e52d1c",
+      "title": "The Art Book",
+      "true": "Art",
+      "predicted": "Art",
+      "confidence": "High",
+      "reason": "Title is The Art Book and description features painters and sculptors.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "28921443f052bea6",
+      "title": "Running with Scissors",
+      "true": "Autobiography",
+      "predicted": "Autobiography",
+      "confidence": "High",
+      "reason": "Description states it is a bestselling memoir by Augusten Burroughs.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "57f85720e54d6442",
+      "title": "The Faith of Christopher Hitchens: The Restless Soul of the World's Most Notorious Atheist",
+      "true": "Biography",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "Title and description focus on the life of Christopher Hitchens.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "b96fc7a0ea7d4b45",
+      "title": "Made to Stick: Why Some Ideas Survive and Others Die",
+      "true": "Business",
+      "predicted": "Business",
+      "confidence": "Medium",
+      "reason": "Focuses on communication of ideas for business people, teachers, and politicians.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "5b43cae640f2338a",
+      "title": "Luis Paints the World",
+      "true": "Childrens",
+      "predicted": "Childrens",
+      "confidence": "High",
+      "reason": "Picture book style story about a boy painting a mural for his brother.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "e4ac92d89b946781",
+      "title": "(Un)Qualified: How God Uses Broken People to Do Big Things",
+      "true": "Christian",
+      "predicted": "Christian",
+      "confidence": "High",
+      "reason": "Written by Pastor Steven Furtick focusing on God, faith, and identity.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "4807043b8218e9ce",
+      "title": "Counted With the Stars (Out from Egypt #1)",
+      "true": "Christian Fiction",
+      "predicted": "Christian Fiction",
+      "confidence": "High",
+      "reason": "Description mentions biblical epoch, Hebrew Exodus, and Yahweh in a fictional narrative.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "2798974abc8a58a8",
+      "title": "Candide",
+      "true": "Classics",
+      "predicted": "Classics",
+      "confidence": "High",
+      "reason": "Voltaire's Candide is a well-known literary classic.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "3ecb690d1542c568",
+      "title": "When We Collided",
+      "true": "Contemporary",
+      "predicted": "Young Adult",
+      "confidence": "High",
+      "reason": "Protagonists are seventeen and the story is about a summer romance.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "abeafe151a587d3b",
+      "title": "The Long Shadow of Small Ghosts: Murder and Memory in an American City",
+      "true": "Crime",
+      "predicted": "Nonfiction",
+      "confidence": "High",
+      "reason": "Investigative journalism covering a real murder case in Brownsville, Texas.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "bb8245f52c7cce8f",
+      "title": "Amid the Chaos",
+      "true": "Cultural",
+      "predicted": "Cultural",
+      "confidence": "Medium",
+      "reason": "Explores the reality and society of Eritrea through two young friends.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "88c21fcd38e2486e",
+      "title": "Dark Notes",
+      "true": "Erotica",
+      "predicted": "New Adult",
+      "confidence": "Medium",
+      "reason": "Involves a high school student and an older teacher in an intense relationship.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "7ea31f38675b91c1",
+      "title": "One Second (Seven #7)",
+      "true": "Fantasy",
+      "predicted": "Paranormal",
+      "confidence": "High",
+      "reason": "Description explicitly mentions shifters, packs, and rogue battles.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "f3c76b53b239f511",
+      "title": "The Course of Love",
+      "true": "Fiction",
+      "predicted": "Novels",
+      "confidence": "High",
+      "reason": "Described as a novel tracking the arc of a romantic partnership and philosophy.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "742702d662a71410",
+      "title": "The Smitten Kitchen Cookbook",
+      "true": "Food and Drink",
+      "predicted": "Food and Drink",
+      "confidence": "High",
+      "reason": "Title includes Cookbook and author is a food blogger.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "43c6a960757cf559",
+      "title": "The Bulletproof Diet: Lose up to a Pound a Day, Reclaim Energy and Focus, Upgrade Your Life",
+      "true": "Health",
+      "predicted": "Health",
+      "confidence": "High",
+      "reason": "Subtitle focuses on weight loss, reclaiming energy, and diet.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "eb7459e0c570251d",
+      "title": "The Girl You Left Behind (The Girl You Left Behind #1)",
+      "true": "Historical",
+      "predicted": "Historical Fiction",
+      "confidence": "High",
+      "reason": "Set in 1916 France involving a portrait and historical turmoil.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "3c456328b04a8ee8",
+      "title": "The Red Tent",
+      "true": "Historical Fiction",
+      "predicted": "Historical Fiction",
+      "confidence": "High",
+      "reason": "Fictional retelling of biblical women in Genesis from Dinah's perspective.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "f3c70d296ec796c4",
+      "title": "Catherine the Great: Portrait of a Woman",
+      "true": "History",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "The title and description tell the historical life story of Catherine the Great.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "6f78a0d744c35456",
+      "title": "Security",
+      "true": "Horror",
+      "predicted": "Thriller",
+      "confidence": "High",
+      "reason": "The description highlights suspense, terror, and a shocking thriller plot at a hotel.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "190fbebbf798c31a",
+      "title": "Lamb: The Gospel According to Biff, Christ's Childhood Pal",
+      "true": "Humor",
+      "predicted": "Humor",
+      "confidence": "High",
+      "reason": "Described as a hilarious work about the early life of Jesus told by his best pal.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "2ba5ccc84d35006c",
+      "title": "Orchestra of Exiles: The Story of Bronislaw Huberman, the Israel Philharmonic, and the One Thousand Jews He Saved from Nazi Horrors",
+      "true": "Music",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "The description explicitly introduces it as the biography of Bronislaw Huberman.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "63ee5bc46066a8a8",
+      "title": "A Study in Scarlet (Sherlock Holmes #1)",
+      "true": "Mystery",
+      "predicted": "Mystery",
+      "confidence": "High",
+      "reason": "Features Sherlock Holmes solving a murder investigation in a classic detective mystery.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "08db62f24627e71f",
+      "title": "The Matchmaker's Playbook (Wingmen Inc. #1)",
+      "true": "New Adult",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "Involves a dating service, a makeover, and a matchmaker falling for his client.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "923831a05c9f91f7",
+      "title": "The Bad-Ass Librarians of Timbuktu: And Their Race to Save the World’s Most Precious Manuscripts",
+      "true": "Nonfiction",
+      "predicted": "History",
+      "confidence": "High",
+      "reason": "Recounts the true historical rescue of ancient manuscripts from Al Qaeda in Timbuktu.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "0e095ed785af7e43",
+      "title": "Suzie Snowflake: One beautiful flake (a self-esteem story)",
+      "true": "Novels",
+      "predicted": "Childrens",
+      "confidence": "High",
+      "reason": "A beautifully illustrated self-esteem story written for children.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "e7e87087b1a44711",
+      "title": "Vampire Knight, Vol. 1 (Vampire Knight #1)",
+      "true": "Paranormal",
+      "predicted": "Young Adult",
+      "confidence": "Medium",
+      "reason": "Features academy students, a young protagonist, and supernatural elements typical of YA.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "ef49db2aaa9bb547",
+      "title": "Catastrophic Happiness: Finding Joy in Childhood's Messy Years",
+      "true": "Parenting",
+      "predicted": "Parenting",
+      "confidence": "High",
+      "reason": "A memoir about raising children through the messy years of childhood and adolescence.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "0cf57cb49272fd37",
+      "title": "Kierkegaard: A Christian Missionary to Christians",
+      "true": "Philosophy",
+      "predicted": "Christian",
+      "confidence": "High",
+      "reason": "Focuses on Soren Kierkegaard's mission to reintroduce Christian faith to Christians.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "657fe5ead67a7767",
+      "title": "Untitled Collection: Sabbath Poems 2014",
+      "true": "Poetry",
+      "predicted": "Poetry",
+      "confidence": "High",
+      "reason": "The description refers to a new collection of poems by Wendell Berry.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "2b5054a4192e9b06",
+      "title": "Why the Right Went Wrong: Conservatism--From Goldwater to the Tea Party and Beyond",
+      "true": "Politics",
+      "predicted": "Politics",
+      "confidence": "High",
+      "reason": "Discusses American conservatism, political reporters, and the Republican Party.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "46cb43c2ab133ccc",
+      "title": "An Unquiet Mind: A Memoir of Moods and Madness",
+      "true": "Psychology",
+      "predicted": "Autobiography",
+      "confidence": "High",
+      "reason": "A memoir by Kay Redfield Jamison about her personal experience with bipolar illness.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "f3a0b8c835129558",
+      "title": "The Bhagavad Gita",
+      "true": "Religion",
+      "predicted": "Religion",
+      "confidence": "High",
+      "reason": "The Bhagavad Gita is a spiritual work forming the cornerstone of the Hindu faith.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "aead11697d14ea36",
+      "title": "A Walk to Remember",
+      "true": "Romance",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "A classic romance novel about a young man falling for the town minister's daughter.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "aadee1c326d286e3",
+      "title": "The Most Perfect Thing: Inside (and Outside) a Bird's Egg",
+      "true": "Science",
+      "predicted": "Science",
+      "confidence": "High",
+      "reason": "Written by an ornithologist about the biological creation and development of bird eggs.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "0e92ccf1bd39e68f",
+      "title": "The Restaurant at the End of the Universe (Hitchhiker's Guide to the Galaxy #2)",
+      "true": "Science Fiction",
+      "predicted": "Science Fiction",
+      "confidence": "High",
+      "reason": "Part of the Hitchhiker's Guide to the Galaxy space-traveling science fiction series.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "8ecf0356a3878811",
+      "title": "Overload: How to Unplug, Unwind, and Unleash Yourself from the Pressure of Stress",
+      "true": "Self Help",
+      "predicted": "Self Help",
+      "confidence": "High",
+      "reason": "Offers practical advice and tips for stress management and overcoming overload.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "53a3d11bb568cc8b",
+      "title": "Saga, Volume 5 (Saga (Collected Editions) #5)",
+      "true": "Sequential Art",
+      "predicted": "Sequential Art",
+      "confidence": "High",
+      "reason": "A collected volume of the comic book series Saga.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "1bba4b1ba23ed2d6",
+      "title": "The Grownup",
+      "true": "Short Stories",
+      "predicted": "Horror",
+      "confidence": "High",
+      "reason": "Description mentions eerie Victorian home, ghosts, and a chilling battle against evil.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "7d6d2a6c0276f81b",
+      "title": "The Activist's Tao Te Ching: Ancient Advice for a Modern Revolution",
+      "true": "Spirituality",
+      "predicted": "Philosophy",
+      "confidence": "High",
+      "reason": "Title and description discuss the Tao Te Ching and ancient wisdom applied to modern activism.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "08decd9664e5d56e",
+      "title": "The Book of Basketball: The NBA According to The Sports Guy",
+      "true": "Sports and Games",
+      "predicted": "Sports and Games",
+      "confidence": "High",
+      "reason": "Title and description focus on the NBA and pro basketball history.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "e46a164cf310fd7d",
+      "title": "Silence in the Dark (Logan Point #4)",
+      "true": "Suspense",
+      "predicted": "Suspense",
+      "confidence": "High",
+      "reason": "Description mentions being on the run, danger, and fast-paced suspense.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "1b8187fa4bf6ab05",
+      "title": "The 14th Colony (Cotton Malone #11)",
+      "true": "Thriller",
+      "predicted": "Thriller",
+      "confidence": "High",
+      "reason": "Description features ex-agent fighting a terrorist plot against Washington D.C.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "366a236aa1ea6f07",
+      "title": "The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)",
+      "true": "Travel",
+      "predicted": "Travel",
+      "confidence": "High",
+      "reason": "Title and description refer to a motoring trip and travel writing about England.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "813cff2aefa5d1f0",
+      "title": "The Undomestic Goddess",
+      "true": "Womens Fiction",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "Description follows a workaholic lawyer who finds a new job and finds love.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "3fb15ace50d6142b",
+      "title": "Wild Swans",
+      "true": "Young Adult",
+      "predicted": "Young Adult",
+      "confidence": "Medium",
+      "reason": "Description follows a protagonist about to enter her senior year dealing with family secrets.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "3eec766dda26fa64",
+      "title": "The New Drawing on the Right Side of the Brain",
+      "true": "Art",
+      "predicted": "Art",
+      "confidence": "High",
+      "reason": "Title and description focus on drawing techniques and skills.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "c99761a700ade23f",
+      "title": "The Argonauts",
+      "true": "Autobiography",
+      "predicted": "Autobiography",
+      "confidence": "High",
+      "reason": "Description explicitly describes the book as a genre-bending memoir and personal account.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "1a5044d233936b1a",
+      "title": "The Rise of Theodore Roosevelt (Theodore Roosevelt #1)",
+      "true": "Biography",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "Description explicitly states it is one of the greatest biographies of our time.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "a2308a936e898d48",
+      "title": "The E-Myth Revisited: Why Most Small Businesses Don't Work and What to Do About It",
+      "true": "Business",
+      "predicted": "Business",
+      "confidence": "High",
+      "reason": "Title and description focus on small businesses and entrepreneurship.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "4aa03792b50f0b22",
+      "title": "Little Red",
+      "true": "Childrens",
+      "predicted": "Childrens",
+      "confidence": "High",
+      "reason": "Description describes an updated fairy tale with striking visuals targeted at children.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "4b9d9cfe0f435788",
+      "title": "Crazy Love: Overwhelmed by a Relentless God",
+      "true": "Christian",
+      "predicted": "Christian",
+      "confidence": "High",
+      "reason": "Description focuses on a passionate love relationship with God and authentic faith.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "61569d12d4ae7161",
+      "title": "If I Run (If I Run #1)",
+      "true": "Christian Fiction",
+      "predicted": "Suspense",
+      "confidence": "High",
+      "reason": "Description mentions fleeing police, a murder crime scene, and a race against time.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "93379e3a2072a01b",
+      "title": "The Metamorphosis",
+      "true": "Classics",
+      "predicted": "Classics",
+      "confidence": "High",
+      "reason": "Title refers to Kafka's masterpiece, a widely read classic about a man transformed into an insect.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "a278db6b2b09cf9f",
+      "title": "Someone Like You (The Harrisons #2)",
+      "true": "Contemporary",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "Description features a sports star and a co-coach navigating a romance.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "5d22e2a46604b6e7",
+      "title": "Ash",
+      "true": "Fantasy",
+      "predicted": "Young Adult",
+      "confidence": "Medium",
+      "reason": "Description is a YA fantasy retelling of Cinderella focusing on a young woman's choices.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "94bb629a3f6dd00b",
+      "title": "Digital Fortress",
+      "true": "Fiction",
+      "predicted": "Thriller",
+      "confidence": "High",
+      "reason": "Description mentions the NSA, code-breaking, and a race to save the agency.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "f701fae56b645ef7",
+      "title": "The Power Greens Cookbook: 140 Delicious Superfood Recipes",
+      "true": "Food and Drink",
+      "predicted": "Food and Drink",
+      "confidence": "High",
+      "reason": "Title and description refer to a cookbook featuring recipes for greens.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "96aa539bfd4c07e2",
+      "title": "10-Day Green Smoothie Cleanse: Lose Up to 15 Pounds in 10 Days!",
+      "true": "Health",
+      "predicted": "Health",
+      "confidence": "High",
+      "reason": "Title and description focus on a green smoothie cleanse for weight loss and health.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "39861fc1c0845d15",
+      "title": "All the Light We Cannot See",
+      "true": "Historical",
+      "predicted": "Historical Fiction",
+      "confidence": "High",
+      "reason": "Set in World War II with characters whose paths collide in occupied France.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "8ceb5c6aed2c5f8b",
+      "title": "While You Were Mine",
+      "true": "Historical Fiction",
+      "predicted": "Historical Fiction",
+      "confidence": "High",
+      "reason": "Set in 1940s New York at the end of World War II.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "dd5bfa6cc2c0ecc3",
+      "title": "Zealot: The Life and Times of Jesus of Nazareth",
+      "true": "History",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "Described as a meticulously researched biography about Jesus of Nazareth.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "bf5de316a5e9a4ab",
+      "title": "Doctor Sleep (The Shining #2)",
+      "true": "Horror",
+      "predicted": "Horror",
+      "confidence": "High",
+      "reason": "Sequel to The Shining featuring murderous paranormals and Stephen King as author.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "4242cc3d0437db12",
+      "title": "Toddlers Are A**holes: It's Not Your Fault",
+      "true": "Humor",
+      "predicted": "Humor",
+      "confidence": "High",
+      "reason": "Described as a hilarious, satirical guide to toddlerhood offering comic relief.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "e564c3f1a93ccf2e",
+      "title": "Forever Rockers (The Rocker #12)",
+      "true": "Music",
+      "predicted": "Romance",
+      "confidence": "Medium",
+      "reason": "Focuses on relationship struggles and happily ever after for the characters.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "588ba85ff11a3263",
+      "title": "Extreme Prey (Lucas Davenport #26)",
+      "true": "Mystery",
+      "predicted": "Thriller",
+      "confidence": "High",
+      "reason": "Described as an extraordinary thriller featuring Lucas Davenport.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "acddfeab2a407640",
+      "title": "Without Borders (Wanderlove #1)",
+      "true": "New Adult",
+      "predicted": "Romance",
+      "confidence": "Medium",
+      "reason": "Involves volunteering abroad and rekindling a romance with a best friend's older brother.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "44a10f1ac8ce822e",
+      "title": "Whole Lotta Creativity Going On: 60 Fun and Unusual Exercises to Awaken and Strengthen Your Creativity",
+      "true": "Nonfiction",
+      "predicted": "Self Help",
+      "confidence": "Medium",
+      "reason": "Provides exercises and activities to awaken and strengthen personal creativity.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "5c10b64db3e4f228",
+      "title": "The Nicomachean Ethics",
+      "true": "Philosophy",
+      "predicted": "Philosophy",
+      "confidence": "High",
+      "reason": "Authored by Aristotle, discussing ethics, happiness, and virtue.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "aa35446aab16017f",
+      "title": "Quarter Life Poetry: Poems for the Young, Broke and Hangry",
+      "true": "Poetry",
+      "predicted": "Poetry",
+      "confidence": "High",
+      "reason": "Title and description explicitly state it is a collection of poetry for 20-somethings.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "a18a4f574854aced",
+      "title": "Libertarianism for Beginners",
+      "true": "Politics",
+      "predicted": "Politics",
+      "confidence": "High",
+      "reason": "Covers political and economic philosophy, individual rights, and government.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "4e812d32d64e2431",
+      "title": "The Lucifer Effect: Understanding How Good People Turn Evil",
+      "true": "Psychology",
+      "predicted": "Psychology",
+      "confidence": "High",
+      "reason": "Written by a social psychologist exploring how good people turn evil and the Stanford Prison Experiment.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "3f25a2fedae191cc",
+      "title": "The Book of Mormon",
+      "true": "Religion",
+      "predicted": "Religion",
+      "confidence": "High",
+      "reason": "Described as a volume of scripture comparable to the Bible.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "ca71e72655bece85",
+      "title": "Something More Than This",
+      "true": "Romance",
+      "predicted": "Contemporary",
+      "confidence": "Medium",
+      "reason": "Focuses on career, mentors, and choosing between two romantic interests.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "0c11e2d068768dbb",
+      "title": "Diary of a Citizen Scientist: Chasing Tiger Beetles and Other New Ways of Engaging the World",
+      "true": "Science",
+      "predicted": "Nonfiction",
+      "confidence": "High",
+      "reason": "Explores the exploding world of citizen science and nature writing.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "f435aa99d864077d",
+      "title": "Sleeping Giants (Themis Files #1)",
+      "true": "Science Fiction",
+      "predicted": "Science Fiction",
+      "confidence": "High",
+      "reason": "Features a giant metal hand of unknown origin and a physicist leading a top-secret team.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "88ec621893e595d0",
+      "title": "You Are a Badass: How to Stop Doubting Your Greatness and Start Living an Awesome Life",
+      "true": "Self Help",
+      "predicted": "Self Help",
+      "confidence": "High",
+      "reason": "Explicitly described as a self-help book with advice on stopping self-doubt.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "460089f796fb3f82",
+      "title": "Lumberjanes, Vol. 2: Friendship to the Max (Lumberjanes #5-8)",
+      "true": "Sequential Art",
+      "predicted": "Sequential Art",
+      "confidence": "High",
+      "reason": "Collects comic book issues and is Eisner Award-nominated.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "513271dadc1322ae",
+      "title": "Chasing Heaven: What Dying Taught Me About Living",
+      "true": "Spirituality",
+      "predicted": "Christian",
+      "confidence": "High",
+      "reason": "The description discusses visiting heaven, faith, and God.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "a9aa3ed5b316470b",
+      "title": "Friday Night Lights: A Town, a Team, and a Dream",
+      "true": "Sports and Games",
+      "predicted": "Sports and Games",
+      "confidence": "High",
+      "reason": "The title and description are about a high school football team.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "8dde2ff3f6fcc0a3",
+      "title": "Killing Floor (Jack Reacher #1)",
+      "true": "Thriller",
+      "predicted": "Crime",
+      "confidence": "High",
+      "reason": "The description features an ex-military policeman arrested for murder.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "a94350ee74deaa07",
+      "title": "Under the Tuscan Sun",
+      "true": "Travel",
+      "predicted": "Travel",
+      "confidence": "Medium",
+      "reason": "The author is described as a travel writer restoring a villa in Italy.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "a2b4b685dfa94733",
+      "title": "Bridget Jones's Diary (Bridget Jones #1)",
+      "true": "Womens Fiction",
+      "predicted": "Adult Fiction",
+      "confidence": "High",
+      "reason": "Bridget Jones's Diary is a well-known contemporary adult fiction novel.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "0e4e2d31c2fb3aad",
+      "title": "Walk the Edge (Thunder Road #2)",
+      "true": "Young Adult",
+      "predicted": "Young Adult",
+      "confidence": "High",
+      "reason": "The protagonist is a seventeen-year-old high school senior.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "9194ae88379dbf1a",
+      "title": "Feathers: Displays of Brilliant Plumage",
+      "true": "Art",
+      "predicted": "Art",
+      "confidence": "High",
+      "reason": "The book features exquisite images by a photographer.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "825d6c44da3ca5a6",
+      "title": "Lab Girl",
+      "true": "Autobiography",
+      "predicted": "Autobiography",
+      "confidence": "High",
+      "reason": "The book is told through the author's stories and experiences as a scientist.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "5b546a46a86a9d8c",
+      "title": "Benjamin Franklin: An American Life",
+      "true": "Biography",
+      "predicted": "Biography",
+      "confidence": "High",
+      "reason": "The title and description are a full-scale biography of Benjamin Franklin.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "8976d9161c027142",
+      "title": "Quench Your Own Thirst: Business Lessons Learned Over a Beer or Two",
+      "true": "Business",
+      "predicted": "Business",
+      "confidence": "High",
+      "reason": "The book offers lessons on business and starting a company.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "1d6443ffba9dfd80",
+      "title": "Twenty Yawns",
+      "true": "Childrens",
+      "predicted": "Childrens",
+      "confidence": "High",
+      "reason": "The description indicates a bedtime tale for children to discover and count.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "a322361a37a78d3d",
+      "title": "Blue Like Jazz: Nonreligious Thoughts on Christian Spirituality",
+      "true": "Christian",
+      "predicted": "Religion",
+      "confidence": "High",
+      "reason": "The description explores Christian spirituality and faith.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "a57b1dcbd6849222",
+      "title": "Close to You",
+      "true": "Christian Fiction",
+      "predicted": "Romance",
+      "confidence": "High",
+      "reason": "The description states two people are thrown together and fall in love.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "3fb69f34e178d494",
+      "title": "Beowulf",
+      "true": "Classics",
+      "predicted": "Classics",
+      "confidence": "High",
+      "reason": "Beowulf is a classic Northern epic poem.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "be3db344a845580b",
+      "title": "We Are All Completely Beside Ourselves",
+      "true": "Contemporary",
+      "predicted": "Fiction",
+      "confidence": "High",
+      "reason": "The text describes a fictional family narrative.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "dab5e75d1339706a",
+      "title": "Vampire Girl (Vampire Girl #1)",
+      "true": "Fantasy",
+      "predicted": "Paranormal",
+      "confidence": "High",
+      "reason": "The description involves vampires, demons, and monsters.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "fe44cc816576c652",
+      "title": "Still Life with Bread Crumbs",
+      "true": "Fiction",
+      "predicted": "Womens Fiction",
+      "confidence": "Medium",
+      "reason": "The story centers on a woman's mid-life journey and unexpected love.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": false
+    },
+    {
+      "upc": "784bc2279baa878d",
+      "title": "My Paris Kitchen: Recipes and Stories",
+      "true": "Food and Drink",
+      "predicted": "Food and Drink",
+      "confidence": "High",
+      "reason": "The title and description focus on French-inspired recipes.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "047dfa57ba0bf638",
+      "title": "Eat Fat, Get Thin",
+      "true": "Health",
+      "predicted": "Health",
+      "confidence": "Medium",
+      "reason": "The title Eat Fat, Get Thin suggests a diet or health book.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    },
+    {
+      "upc": "63343e287971bb0c",
+      "title": "A Paris Apartment",
+      "true": "Historical Fiction",
+      "predicted": "Historical Fiction",
+      "confidence": "Medium",
+      "reason": "The story involves discovering a shuttered Parisian apartment and historical journal entries.",
+      "model": "gemini-3.5-flash-lite",
+      "correct": true
+    }
+  ]
+}
