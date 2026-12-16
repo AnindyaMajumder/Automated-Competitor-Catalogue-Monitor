@@ -1,0 +1,40 @@
+{
+  "raw_file": "books.jsonl",
+  "rows_raw": 1000,
+  "rows_clean": 1000,
+  "duplicates_removed": 0,
+  "conflicting_duplicates": [],
+  "rejected": [],
+  "nulls": {
+    "upc": 0,
+    "title": 0,
+    "price": 0,
+    "rating": 0,
+    "category": 0,
+    "stock": 0,
+    "description": 2,
+    "url": 0,
+    "scraped_at": 0
+  },
+  "checks": {
+    "total_matches_site": {
+      "stated": 1000,
+      "scraped": 1000,
+      "passed": true
+    },
+    "categories_match_site": {
+      "categories": 50,
+      "mismatches": {},
+      "passed": true
+    },
+    "no_rejected_rows": {
+      "rejected": 0,
+      "passed": true
+    },
+    "no_conflicting_duplicates": {
+      "conflicts": 0,
+      "passed": true
+    }
+  },
+  "complete": true
+}
