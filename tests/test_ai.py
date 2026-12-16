@@ -11,6 +11,7 @@ from catalogue.ai import (
     allowed_categories,
     batch_prompt,
     classify,
+    daily_quota_exhausted,
     enrich,
     load_cache,
     make_client,
@@ -51,6 +52,28 @@ def label(batch_id: str, category: str = "Poetry", confidence: str = "High") -> 
 # Read every record from a JSONL prompt log.
 def log_records(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+# Only a 429 for a per-day quota counts as exhausted; per-minute limits and other errors do not.
+def test_daily_quota_exhausted_detects_per_day_429() -> None:
+    def quota_error(code: int, quota_id: str) -> errors.APIError:
+        body = {
+            "error": {
+                "code": code,
+                "status": "RESOURCE_EXHAUSTED",
+                "details": [{"violations": [{"quotaId": quota_id}]}],
+            }
+        }
+        return errors.ClientError(code, body)
+
+    assert daily_quota_exhausted(
+        quota_error(429, "GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+    )
+    assert not daily_quota_exhausted(
+        quota_error(429, "GenerateRequestsPerMinutePerProjectPerModel")
+    )
+    assert not daily_quota_exhausted(quota_error(400, "GenerateRequestsPerDayPerProjectPerModel"))
+    assert not daily_quota_exhausted(httpx2.ConnectError("offline"))
 
 
 # The vague categories are excluded from the labels the model may choose.
@@ -147,7 +170,12 @@ def test_generation_settings_accepted_by_real_gemini(tmp_path: Path, model: str)
             "thinking_level": "LOW",
         }
     )
-    labels, failed = classify(REAL_BOOKS[:1], REAL_ALLOWED, make_client(ai), ai, tmp_path / "l")
+    try:
+        labels, failed = classify(REAL_BOOKS[:1], REAL_ALLOWED, make_client(ai), ai, tmp_path / "l")
+    except errors.ClientError as error:
+        if daily_quota_exhausted(error):
+            pytest.skip(f"{model}: free-tier daily quota used up (an account limit, not a bug)")
+        raise
     assert failed == []
     assert labels["p1"]["ai_category"] == "Poetry"
     assert labels["p1"]["model"] == model

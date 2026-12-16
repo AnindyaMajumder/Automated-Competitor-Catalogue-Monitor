@@ -77,8 +77,13 @@ def log_call(path: Path, record: dict) -> None:
         file.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-# Call Gemini for one batch: switch to the fallback model on overload, back off on rate limits.
-# Returns the parsed answers and the model that produced them.
+# A 429 for a per-day quota: waiting minutes cannot help, only another model can.
+def daily_quota_exhausted(error: Exception) -> bool:
+    return getattr(error, "code", None) == RATE_LIMIT_CODE and "PerDay" in str(error)
+
+
+# Call Gemini for one batch: switch to the fallback model on overload or a used-up daily quota,
+# back off on other rate limits. Returns the parsed answers and the model that produced them.
 def call_model(
     client,
     ai: AIConfig,
@@ -115,11 +120,14 @@ def call_model(
         except (errors.APIError, httpx2.TransportError) as error:
             code = getattr(error, "code", None)
             log_call(log_path, {**record, "error": f"{code or type(error).__name__} {error}"})
-            overloaded = code in OVERLOAD_CODES or isinstance(error, httpx2.TransportError)
-            if not (overloaded or code == RATE_LIMIT_CODE) or attempt == ai.max_retries:
+            daily = daily_quota_exhausted(error)
+            switch = code in OVERLOAD_CODES or isinstance(error, httpx2.TransportError) or daily
+            if not (switch or code == RATE_LIMIT_CODE) or attempt == ai.max_retries:
                 raise
-            if overloaded and ai.fallback_model and model != ai.fallback_model:
+            if switch and ai.fallback_model and model != ai.fallback_model:
                 model = ai.fallback_model
+            elif daily:
+                raise
             else:
                 sleep(min(ai.backoff_base_seconds * 2**attempt, ai.backoff_max_seconds))
             continue

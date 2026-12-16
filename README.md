@@ -21,7 +21,7 @@ products   data complete   vague categories   with last week + dated CSVs
 | AI accuracy, strict test | 64% exact match on 100 books with known categories (gate: 55%) |
 | AI accuracy, review of 11 labels | 10 of 11 correct (90.9%) |
 | Change detection demo | exactly 3 new, 2 removed, 5 price changes flagged on an edited copy |
-| Tests | 109 (99 offline, 9 call the real Gemini API, 1 checks the live site) |
+| Tests | 110 (100 offline, 9 call the real Gemini API, 1 checks the live site) |
 
 ## Engineering decisions
 
@@ -35,7 +35,7 @@ products   data complete   vague categories   with last week + dated CSVs
 | Validate | Completeness proven, else the run stops | Row count = site total, all 50 category counts match, 0 rejects, 0 conflicting duplicates. Counts are read separately from the crawl path, so a missed page cannot hide. |
 | AI | **Gemini** free tier; answers limited to the site's 48 categories by a JSON schema | $0 and repeatable; the model cannot invent labels. |
 | AI | Confidence High / Medium / Low plus a one-line reason | Self-reported percentages are poorly calibrated; the reason makes each label checkable. |
-| AI | Temperature 0, fixed seed; fallback model when the primary is overloaded | Repeatable answers; the free tier is often congested. |
+| AI | Temperature 0, fixed seed; fallback model when the primary is overloaded or its daily quota is used up | Repeatable answers; the free tier is often congested and caps the primary at 20 requests a day. |
 | AI | Labels cached by UPC; original category kept, AI columns added | Weekly runs label only new books (relabelled if the prompt or model changes); nothing is overwritten. |
 | Automate | **GitHub Actions**, weekly cron | Runs on GitHub's servers for free, no laptop needed. |
 | Automate | Dated snapshot and change CSV per run, compared by UPC | The folder is the history. |
