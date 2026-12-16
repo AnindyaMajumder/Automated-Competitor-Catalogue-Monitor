@@ -76,18 +76,13 @@
 },
 {
   "scope": "category",
-  "name": "Biography",
-  "count": 5
-},
-{
-  "scope": "category",
   "name": "Thriller",
   "count": 11
 },
 {
   "scope": "category",
-  "name": "Christian Fiction",
-  "count": 6
+  "name": "Biography",
+  "count": 5
 },
 {
   "scope": "category",
@@ -96,8 +91,8 @@
 },
 {
   "scope": "category",
-  "name": "Horror",
-  "count": 17
+  "name": "Christian Fiction",
+  "count": 6
 },
 {
   "scope": "category",
@@ -106,13 +101,18 @@
 },
 {
   "scope": "category",
-  "name": "Humor",
-  "count": 10
+  "name": "History",
+  "count": 18
 },
 {
   "scope": "category",
-  "name": "History",
-  "count": 18
+  "name": "Horror",
+  "count": 17
+},
+{
+  "scope": "category",
+  "name": "Humor",
+  "count": 10
 },
 {
   "scope": "category",
@@ -156,18 +156,13 @@
 },
 {
   "scope": "category",
-  "name": "New Adult",
-  "count": 6
-},
-{
-  "scope": "category",
   "name": "Young Adult",
   "count": 54
 },
 {
   "scope": "category",
-  "name": "Sports and Games",
-  "count": 5
+  "name": "New Adult",
+  "count": 6
 },
 {
   "scope": "category",
@@ -181,8 +176,8 @@
 },
 {
   "scope": "category",
-  "name": "Music",
-  "count": 13
+  "name": "Sports and Games",
+  "count": 5
 },
 {
   "scope": "category",
@@ -196,6 +191,16 @@
 },
 {
   "scope": "category",
+  "name": "Music",
+  "count": 13
+},
+{
+  "scope": "category",
+  "name": "Nonfiction",
+  "count": 110
+},
+{
+  "scope": "category",
   "name": "Religion",
   "count": 7
 },
@@ -203,11 +208,6 @@
   "scope": "category",
   "name": "Childrens",
   "count": 29
-},
-{
-  "scope": "category",
-  "name": "Nonfiction",
-  "count": 110
 },
 {
   "scope": "category",
@@ -231,13 +231,13 @@
 },
 {
   "scope": "category",
-  "name": "Sequential Art",
-  "count": 75
+  "name": "Classics",
+  "count": 19
 },
 {
   "scope": "category",
-  "name": "Classics",
-  "count": 19
+  "name": "Sequential Art",
+  "count": 75
 },
 {
   "scope": "category",

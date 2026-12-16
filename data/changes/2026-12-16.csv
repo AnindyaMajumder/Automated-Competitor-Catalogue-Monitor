@@ -1,0 +1,11 @@
+change_type,upc,title,category_final,old_price,new_price,change_gbp,change_pct,url
+new,36d5884d44484277,Dune (Dune #1),Science Fiction,,54.86,,,https://books.toscrape.com/catalogue/dune-dune-1_151/index.html
+new,4165285e1663650f,Sapiens: A Brief History of Humankind,History,,54.23,,,https://books.toscrape.com/catalogue/sapiens-a-brief-history-of-humankind_996/index.html
+new,dabf11918b48b40c,The Da Vinci Code (Robert Langdon #2),Fiction,,22.96,,,https://books.toscrape.com/catalogue/the-da-vinci-code-robert-langdon-2_240/index.html
+removed,demo000000000001,Discontinued Demo Book 1,Fantasy,14.74,,,,https://books.toscrape.com/catalogue/harry-potter-and-the-chamber-of-secrets-harry-potter-2_325/index.html
+removed,demo000000000002,Discontinued Demo Book 2,Fantasy,14.74,,,,https://books.toscrape.com/catalogue/harry-potter-and-the-chamber-of-secrets-harry-potter-2_325/index.html
+price_changed,6d2f70d9424f41a1,The Hunger Games (The Hunger Games #1),Young Adult,24.99,29.85,4.86,19.4,https://books.toscrape.com/catalogue/the-hunger-games-the-hunger-games-1_349/index.html
+price_changed,9afd00e81d6208e6,The Martian (The Martian #1),Science Fiction,31.39,41.39,10.00,31.9,https://books.toscrape.com/catalogue/the-martian-the-martian-1_548/index.html
+price_changed,a8dbf1c6b41b885a,The Great Gatsby,Classics,29.99,36.05,6.06,20.2,https://books.toscrape.com/catalogue/the-great-gatsby_498/index.html
+price_changed,ac337893a9fe0085,Harry Potter and the Sorcerer's Stone (Harry Potter #1),Fantasy,15.90,13.90,-2.00,-12.6,https://books.toscrape.com/catalogue/harry-potter-and-the-sorcerers-stone-harry-potter-1_329/index.html
+price_changed,b53078de0147f6bf,Twilight (Twilight #1),Young Adult,44.50,41.93,-2.57,-5.8,https://books.toscrape.com/catalogue/twilight-twilight-1_293/index.html
