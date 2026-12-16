@@ -15,6 +15,9 @@ class StrictModel(BaseModel):
 
 
 class CrawlConfig(StrictModel):
+    obey_robots_txt: Literal[True]
+    autothrottle: bool
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"]
     concurrent_requests: int = Field(ge=1, le=16)
     download_delay: float = Field(ge=0)
     autothrottle_start_delay: float = Field(gt=0)

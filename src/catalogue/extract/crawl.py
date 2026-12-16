@@ -9,13 +9,17 @@ from catalogue.console import progress_bar
 from catalogue.extract.spider import BookItem, BooksSpider, ExpectedCountItem
 
 
-# Build Scrapy settings from fixed policy plus the tunable values in config.yml.
+# Build Scrapy settings from config.yml plus fixed internals (UTF-8 output, no telnet console).
 def scrapy_settings(config: Config, books_feed: Path, expected_feed: Path, dev: bool) -> Settings:
     settings = Settings()
-    settings.setmodule("catalogue.extract.settings")
     crawl = config.crawl
     settings.setdict(
         {
+            "ROBOTSTXT_OBEY": crawl.obey_robots_txt,
+            "AUTOTHROTTLE_ENABLED": crawl.autothrottle,
+            "LOG_LEVEL": crawl.log_level,
+            "FEED_EXPORT_ENCODING": "utf-8",
+            "TELNETCONSOLE_ENABLED": False,
             "USER_AGENT": crawl.user_agent,
             "CONCURRENT_REQUESTS_PER_DOMAIN": crawl.concurrent_requests,
             "DOWNLOAD_DELAY": crawl.download_delay,

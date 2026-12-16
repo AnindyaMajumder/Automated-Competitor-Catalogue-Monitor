@@ -2,6 +2,9 @@
 # Secrets (e.g. GEMINI_API_KEY) are read from environment variables, never stored here.
 
 crawl:
+  obey_robots_txt: true                 # policy: the config refuses false
+  autothrottle: true                    # adapt the request rate to the site's response times
+  log_level: INFO                       # Scrapy log detail in logs/crawl.log
   concurrent_requests: 8                # max parallel requests to the site
   download_delay: 0.1                   # minimum gap between requests: caps the crawl at 10 req/s on any network
   autothrottle_start_delay: 0.25        # initial gap before AutoThrottle has measured latency
@@ -38,5 +41,5 @@ monitor:
 
 paths:                                  # relative to the repository root
   data_dir: data                        # deliverables: weekly snapshots/ and changes/
-  staging_dir: staging                  # pipeline internals: raw/, clean/, ai/, demo/
+  staging_dir: staging                  # stage handoff files, AI cache and quality results
   log_dir: logs

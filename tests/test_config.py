@@ -25,6 +25,16 @@ def test_unknown_key_rejected(tmp_path: Path) -> None:
         load_config(bad)
 
 
+# robots.txt obedience cannot be switched off from config.yml.
+def test_ignoring_robots_txt_rejected(tmp_path: Path) -> None:
+    data = yaml.safe_load(CONFIG_FILE.read_text())
+    data["crawl"]["obey_robots_txt"] = False
+    bad = tmp_path / "config.yml"
+    bad.write_text(yaml.safe_dump(data))
+    with pytest.raises(ValidationError):
+        load_config(bad)
+
+
 # An out-of-range crawl rate is rejected.
 def test_excessive_concurrency_rejected(tmp_path: Path) -> None:
     data = yaml.safe_load(CONFIG_FILE.read_text())
@@ -35,13 +45,15 @@ def test_excessive_concurrency_rejected(tmp_path: Path) -> None:
         load_config(bad)
 
 
-# Config values reach Scrapy, while robots.txt obedience stays fixed on.
+# Config values reach Scrapy, including the polite-crawl policy.
 def test_scrapy_settings_follow_config(tmp_path: Path) -> None:
     config = load_config()
     settings = scrapy_settings(config, tmp_path / "b.jsonl", tmp_path / "e.json", dev=True)
     assert settings.getint("CONCURRENT_REQUESTS_PER_DOMAIN") == config.crawl.concurrent_requests
     assert settings.get("USER_AGENT") == config.crawl.user_agent
     assert settings.getbool("ROBOTSTXT_OBEY") is True
+    assert settings.getbool("AUTOTHROTTLE_ENABLED") is config.crawl.autothrottle
+    assert settings.get("FEED_EXPORT_ENCODING") == "utf-8"
     assert settings.getbool("HTTPCACHE_ENABLED") is True
     assert len(settings.getdict("FEEDS")) == 2
 
