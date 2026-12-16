@@ -1,5 +1,5 @@
 {
-  "raw_file": "2026-12-15.jsonl",
+  "raw_file": "books.jsonl",
   "rows_raw": 1000,
   "rows_clean": 1000,
   "duplicates_removed": 0,
