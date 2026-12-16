@@ -5,7 +5,7 @@ on:
   # Run cadence is set ONLY here; the pipeline diffs against the previous snapshot whatever the gap.
   # e.g. daily "0 6 * * *", twice a month "0 6 1,15 * *". Times are UTC.
   schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+    - cron: "20 11 * * *" # TEMP scheduler test, restore to "0 6 * * 1"
   workflow_dispatch: # "Run workflow" button for on-demand runs
 
 permissions:
